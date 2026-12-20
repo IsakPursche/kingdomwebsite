@@ -1,0 +1,44 @@
+# Roadmap
+
+## Phase 1 — Launch
+
+- [x] Coming-soon placeholder page (`index.html`)
+- [x] Custom 404 page
+- [x] Repo scaffolded, `CNAME` set to `kingdom4321.com`
+- [ ] DNS pointed at GitHub Pages (manual, done by Isak)
+- [ ] GitHub Pages enabled (Settings → Pages: branch `main`, root) (manual)
+- [ ] HTTPS enforced once GitHub issues the certificate (manual)
+
+## Phase 2 — Full Homepage
+
+- [ ] Replace coming-soon page with a real homepage
+- [ ] Navigation shared across pages
+
+## Phase 3 — Lore & History
+
+- [ ] Kingdom history / lore page
+
+## Phase 4 — Map
+
+- [ ] Kingdom map page
+
+## Phase 5 — Laws / Charter
+
+- [ ] Charter or laws page
+
+## Phase 6 — Members & Roles
+
+- [ ] Members / roles page
+
+## Phase 7 — News & Announcements
+
+- [ ] Announcements page or section
+
+## Phase 8 — Gallery
+
+- [ ] Image gallery page
+
+## Phase 9 — Discord Integration
+
+- [ ] Richer Discord integration (e.g. live widget), pending approval of any
+      external script/dependency this would require

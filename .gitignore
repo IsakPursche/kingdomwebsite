@@ -1,0 +1,21 @@
+# OS junk
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencies (future-proofing, no build step currently)
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+
+# Logs
+*.log
