@@ -4,32 +4,100 @@ Guidance for Claude Code sessions working on this project.
 
 ## What this is
 
-Kingdom 4321's website — a static site hosted on GitHub Pages at the custom
+Kingdom 4321's website: a static site hosted on GitHub Pages at the custom
 domain **kingdom4321.com**. Repo: `IsakPursche/kingdomwebsite`.
+
+## Development Rules
+
+**Writing and punctuation**
+
+1. Never use em dashes or en dashes anywhere: site copy, code comments,
+   commit messages, README, PLAN, CLAUDE.md, anything. Use commas, colons,
+   periods, parentheses, or a plain hyphen inside compound words. For ranges
+   write "to". This is the number one rule. Run `scripts/check-dashes.ps1`
+   before every commit to catch violations (see "Dash check" below).
+2. Write copy like a person. Plain, specific, a little dry. No marketing
+   filler (seamless, elevate, unleash, journey, crafted, "not just X but Y",
+   "in today's world"). No emoji in the UI or copy unless asked. Exclamation
+   marks only when truly earned.
+
+**Design: less vibe coded, more human**
+
+3. When there is a choice between a generic AI-looking solution and a more
+   deliberate, human one, take the human one. Avoid the usual tells: purple
+   to blue gradients, gradient text, glassmorphism, glowing blobs, emoji as
+   icons, grids of identical rounded cards, the hero plus three feature
+   cards plus CTA template, everything centered, big soft shadows, Inter or
+   a default sans for everything.
+4. Prefer a restrained palette (a few chosen colors as CSS variables), real
+   typographic hierarchy, intentional uneven layouts, hairline rules and
+   small handmade details over decoration. Keep animation minimal and
+   always respect `prefers-reduced-motion`.
+5. Use real content only. Do not invent lore, statistics, names, quotes or
+   testimonials. If content is missing, use an obvious marked placeholder
+   and add it to PLAN.md.
+6. Code should read like a person wrote it: sensible names, comments only
+   where they explain why, no comment banners, no dead code, no unused CSS.
+
+**Git and safety**
+
+7. Never commit secrets, tokens, keys, `.env` files or personal data. Check
+   `git status` and the diff before every commit.
+8. Never run `git push` in any form. The user pushes themselves. Commit
+   locally in small logical commits. Never rewrite history (force, rebase,
+   amend of pushed commits) without asking.
+9. Never delete or rename `CNAME` or `.nojekyll`.
+10. Never touch GitHub settings, DNS or the domain.
+
+**Engineering**
+
+11. Plain HTML, CSS and JS. No frameworks, build tools, dependencies, CDNs,
+    analytics or trackers without asking first. Self-host fonts as WOFF2
+    and check their licenses.
+12. Responsive, accessible (semantic HTML, contrast, focus states, alt
+    text, keyboard use) and fast. Check at phone width.
+13. Ask before big decisions such as theme, structure or new pages. Do not
+    guess.
+14. After any meaningful work, update README.md (Completed and Planned)
+    and PLAN.md before committing.
+15. Give commands in PowerShell syntax.
 
 ## Tech constraints
 
 - Plain HTML, CSS, and JS only. **No build step, no framework.**
 - No external dependencies, CDNs, web fonts, analytics, or trackers unless
   the user explicitly approves them first. Ask before adding any dependency.
-- Use a system font stack (no `@font-face` / Google Fonts etc.).
+- Use a system font stack (no `@font-face` / Google Fonts etc.) unless a
+  self-hosted WOFF2 font has been approved.
 - Accessibility and responsiveness are required for every page: sufficient
   color contrast, visible `:focus-visible` states, meaningful `alt` text,
   semantic HTML.
 
 ## File structure
 
-- `index.html` — main "Coming Soon" landing page
-- `styles.css` — all styles, kept separate from HTML
-- `404.html` — custom not-found page
-- `CNAME` — GitHub Pages custom domain file (`kingdom4321.com`)
-- `.nojekyll` — tells GitHub Pages to serve files as-is, skip Jekyll processing
+- `index.html`: main "Coming Soon" landing page
+- `styles.css`: all styles, kept separate from HTML
+- `404.html`: custom not-found page
+- `CNAME`: GitHub Pages custom domain file (`kingdom4321.com`)
+- `.nojekyll`: tells GitHub Pages to serve files as-is, skip Jekyll processing
 - `robots.txt`
 - `.gitignore`
+- `scripts/check-dashes.ps1`: scans tracked text files for em and en dashes
 - `README.md`, `PLAN.md`, `CLAUDE.md`
 
 **`CNAME` and `.nojekyll` must never be removed or renamed.** Removing
 either will break the custom domain or Pages' handling of dotfiles.
+
+## Dash check
+
+Before pushing, run:
+
+```powershell
+.\scripts\check-dashes.ps1
+```
+
+It scans tracked text files for em dashes (U+2014) and en dashes (U+2013)
+and exits with an error listing the file and line number of any match.
 
 ## Discord
 
@@ -49,3 +117,4 @@ syntax for any commands.
   update phase items) **before committing**.
 - Ask before adding any new dependency or external resource.
 - Commit in small, logical commits with clear, descriptive messages.
+- Never push. The user pushes themselves.
