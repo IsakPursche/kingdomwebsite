@@ -130,15 +130,32 @@ available:
      written in README.md, CLAUDE.md, or anywhere else in the repo.
 
   Notes for later:
-  - The animated smoke puffs around the banner were removed on purpose:
-    the ring shaped reference image looked fake once animated, and showed
-    a visible dark square box around each puff. `assets/project/smoke.png`
-    is kept only for the one-shot puff in the intro sequence (right after
-    the explosion), not for anything persistent on the page. A future
-    version needs real hand painted smoke frames around the banner
-    instead of reusing that ring image.
+  - All smoke is gone, including the intro's one-shot puff after the
+    explosion: `assets/project/smoke.png` is deleted and nothing
+    references it. The ring shaped reference image looked fake once
+    animated (visible dark box around each puff), and that judgment was
+    extended to the intro puff too on a second pass. A future version
+    needs real hand painted smoke frames, both for a possible banner
+    effect and for the intro, if smoke is wanted again at all.
   - An aqua palette variant of the project page design was tried and
     rejected during review. Pink is final.
+  - **Decided** (after the full copy made the panel grid not actually fit
+    in 50-55vh, see the round 2/3 history below): the panel text sizes
+    from item 2 are never shrunk to force a fit. Instead, in order: the
+    grid widened to `min(1200px, 74vw)`; the two panel rows size to their
+    own content instead of being forced equal height
+    (`grid-template-rows: auto auto; align-items: start`); padding/gaps
+    were trimmed slightly, keeping at least 24px clear around the join
+    button; the logo now scales from about 26-28vh on tall windows down
+    to about 18vh on short ones. The one screen, no scroll desktop layout
+    only turns on at 900px wide and 700px tall and up (`@media
+    (min-width: 900px) and (min-height: 700px)`), which is where it
+    actually fits without shrinking text: confirmed with scrollHeight vs
+    innerHeight at 1920x950 (fits), 1536x730 (fits), and 2560x1300
+    (fits). Below 700px tall, the lock turns off entirely and the page
+    scrolls normally with the same 2x2 grid: confirmed at 1366x650 and
+    1280x620 (both scroll, nothing clipped). There is no more interim
+    clipping anywhere.
 
 - [ ] Make the stats numbers stand out more: bigger, and in the main
       foreground text color instead of the muted one.

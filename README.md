@@ -108,6 +108,31 @@ works the same way, served from the same local server.
   enough), the whole page now fits one screen with no scrollbar: sizes
   are `clamp()`ed off the viewport so text shrinks instead of overflowing
   or getting clipped; below that it scrolls normally.
+- 2026-12-21: Second round of fixes. Removed all smoke, including the
+  intro's one-shot puff (`assets/project/smoke.png` deleted). Rebuilt
+  `assets/project/banner.png` with connected-component analysis (keep
+  only the four numeral blobs, zero out every smaller stray speck) so
+  the loose pink pixels that were floating under the digits are gone.
+  Row labels now use Nunito 800 instead of Pixelify Sans (illegible at
+  that size), and panel heading/body/row text all size with `clamp()`.
+  Enlarged the banner logo to about 26-28vh. Fixed the intro so the "4"
+  is never skipped: the countdown no longer starts until the frame
+  images are decoded and fonts are ready (with a safety timeout), after
+  a short deliberate black pause; also guards against a back/forward
+  cache restore replaying it. Added the new "About us" and "What we are
+  looking for" copy.
+- 2026-12-21: Resolved the panel grid fit problem from the second round
+  without shrinking any text below its mandated size: widened the grid
+  to `min(1200px, 74vw)`, let each panel row size to its own content
+  instead of forcing equal heights, trimmed padding/gaps a bit further
+  (keeping at least 24px clear around the join button), and made the
+  logo scale from about 26-28vh on tall windows down to about 18vh on
+  short ones. The one screen, no scroll desktop layout now only turns on
+  at 900px wide and 700px tall and up, which is where it actually fits;
+  below that the page scrolls normally with the same layout, nothing
+  clipped. Verified with scrollHeight vs innerHeight: fits with no
+  scroll at 1920x950, 1536x730, and 2560x1300; scrolls normally at
+  1366x650 and 1280x620.
 
 ## Planned features
 
