@@ -39,6 +39,10 @@
 - [ ] Remove the seven placeholder "Place" nav links in `index.html`
       (`.nav-placeholder` list items) before the site goes public, or
       replace them with real nav items once more pages exist
+- [ ] Remove the temporary `.temp-spacer` block in `index.html` (a
+      1200px tall empty div between the columns and the footer, desktop
+      only) once there is enough real content to give the page its own
+      natural scroll room for testing the sticky rail
 
 ### Content still needed on the homepage
 

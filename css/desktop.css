@@ -182,12 +182,16 @@
   }
 
   /* Decorative stripes, one at the main column's left edge and one at
-     its right edge (the boundary with the rail) */
+     its right edge (the boundary with the rail). They stop short of
+     the top and bottom (never touching the page edges or the
+     masthead, nav, and footer rules), and the gradient fades them out
+     further still, so they read as floating rather than boxing the
+     column in. */
   .stripe {
     display: block;
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 150px;
+    bottom: 130px;
   }
 
   .stripe-left {
@@ -196,6 +200,16 @@
 
   .stripe-right {
     right: 0;
+  }
+
+  /* The masthead, nav row, and footer rules stay inside the main
+     column's 48px side padding instead of spanning its full width, so
+     they stop short of the stripes with a 48px gap on each side. */
+  .topbar,
+  .nav-row,
+  .footer-wrap {
+    margin-inline: 3rem;
+    padding-inline: 0;
   }
 
   #content {
@@ -250,6 +264,14 @@
 
   .stats-wrap {
     border-bottom: none;
+  }
+
+  /* Temporary: gives the page enough scroll room to check that the
+     sticky rail works. Remove once there is enough real content to
+     scroll with (see PLAN.md). */
+  .temp-spacer {
+    display: block;
+    height: 1200px;
   }
 }
 
