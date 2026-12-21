@@ -6,6 +6,26 @@
     document.documentElement.classList.remove("no-js");
     document.documentElement.classList.add("js");
   </script>
+  <style>
+    /* Critical path only: the intro overlay must be solid black from the
+       very first paint, before css/project.css has even arrived, so the
+       real page never flashes underneath it first. Also repeats the
+       no-js rule inline since that stylesheet is what would otherwise
+       be the only thing hiding the overlay for a no-JS visitor, and it
+       may not have loaded yet either. The full rules in project.css
+       restate both of these; this is deliberate duplication for the
+       critical path, not a second source of truth to maintain in sync
+       (any later visual change to the overlay only needs project.css). */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000;
+    }
+    .no-js .intro-overlay {
+      display: none;
+    }
+  </style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kingdom 4321</title>
   <meta name="description" content="Kingdom 4321, a Rise of Kingdoms project aiming for top Imperium KvK1 to KvK6. Join us on Discord." />
@@ -30,7 +50,6 @@
     <img class="intro-countdown" id="introCountdown" src="assets/project/4.png" alt="" aria-hidden="true" hidden />
     <img class="intro-explosion" id="introExplosion" src="assets/project/boomstart.png" alt="" aria-hidden="true" hidden />
     <div class="intro-flash" id="introFlash" aria-hidden="true"></div>
-    <img class="intro-puff" id="introPuff" src="assets/project/smoke.png" alt="" aria-hidden="true" hidden />
     <img class="intro-logo" id="introLogo" src="assets/project/banner.png" alt="" aria-hidden="true" hidden />
     <button type="button" class="intro-skip" id="introSkip">Skip<span class="sr-only"> intro</span></button>
   </div>
@@ -74,6 +93,8 @@
         <p>Two Main, Four Support alliance structure.</p>
         <p>Super Project aiming for top Imperium KvK1 to KvK6 and Silver Imperium+ first SoC KvK.</p>
         <p>Council-run kingdom based on a democratic system that delegates work. Officers work for the council and the kingdom, they do not lead it.</p>
+        <p>Leadership 40/40/20 split between EU/NA/AU timezones.</p>
+        <p>A council group built by friends who have known each other for years, not randoms from leadership applications.</p>
       </section>
 
       <a class="join-button" href="https://discord.gg/kd4321" target="_blank" rel="noopener noreferrer">
@@ -83,7 +104,7 @@
 
       <section class="panel panel-bl" aria-labelledby="panel-looking-h">
         <h2 id="panel-looking-h">What we are looking for</h2>
-        <p>Active players, no matter the spending level, able to keep up with 15 forts a day plus helps and tech requirements.</p>
+        <p>Active English-speaking players of all nationalities, timezones, spending levels, and experience levels, that are ready to keep up with 15+ forts a day requirement including other requirements for Alliance Helps and Tech Donations.</p>
         <p>We do not accept GC chasers.</p>
       </section>
 
