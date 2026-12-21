@@ -539,15 +539,18 @@ a {
 @media (min-width: 700px) {
   .panels-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, 1fr), not a bare 1fr: both columns stay exactly equal
+       width even if one panel's content would otherwise want to be
+       wider (a bare 1fr track can grow past its share to fit content;
+       minmax(0, ...) caps it at the track's own share). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     /* Three rows, not two: the middle one is the button's own strip, so
        it floats in open background between the panels instead of
-       sitting on top of either row's text. Top row sizes to its own
-       content (align-items: start default); the bottom row is the
-       exception, stretched to match itself (see .panel-bl/.panel-br
-       below), so those two panels share one height and start flush. */
+       sitting on top of either row's text. align-items: stretch makes
+       every row's pair of panels share one height and a flush top and
+       bottom line, the taller one deciding. */
     grid-template-rows: auto auto auto;
-    align-items: start;
+    align-items: stretch;
     gap: 2.5rem;
   }
 
@@ -575,11 +578,6 @@ a {
   .panel-br {
     grid-column: 2;
     grid-row: 3;
-  }
-
-  .panel-bl,
-  .panel-br {
-    align-self: stretch;
   }
 }
 

@@ -210,6 +210,22 @@ available:
     at 1536x730 (the tightest case), 16px/30.6px/34.6px; at 1914x934,
     18.7px/44.5px/48.5px; at 2560x1300, 24px/155.2px/161.3px. All clear
     every minimum with margin.
+  - **Round 5**: the top row panels ("Info & Stats", "About us") were
+    letting each panel size to its own content, so their bottom edges
+    did not line up when one had more text than the other. The grid's
+    `align-items` is now `stretch` (not `start`) for every row, so the
+    top row matches the bottom row's existing behavior: both panels in
+    a row share one height, the taller one deciding, flush top and
+    bottom. `grid-template-columns` changed to
+    `repeat(2, minmax(0, 1fr))` so both columns stay exactly equal width
+    regardless of content (a bare `1fr` track can grow past its share to
+    fit content; `minmax(0, ...)` caps it at the track's own share).
+    Fit the one screen sizes on the first try, no further logo/gap
+    trimming needed. Verified by measuring all four panels' bounding
+    boxes at 1920x950, 1536x730, and 2560x1300: in every case the two
+    panels in a row have identical top, bottom, and width (0.00px
+    difference, well under the 0.5px tolerance), and the left/right
+    column edges line up exactly between the top and bottom rows.
 
 - [ ] Make the stats numbers stand out more: bigger, and in the main
       foreground text color instead of the muted one.
