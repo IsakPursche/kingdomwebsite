@@ -2,7 +2,13 @@
    on its <link> in the HTML), so every rule here overrides mobile.css. */
 
 .wrap {
-  padding-inline: 2rem;
+  padding-inline: clamp(2rem, 4vw, 5rem);
+}
+
+/* Masthead grows with the viewport, picking up where the mobile size
+   (capped at 4rem) leaves off, so there is no jump at the breakpoint */
+.masthead h1 {
+  font-size: clamp(4rem, 4.5vw, 6rem);
 }
 
 /* Lead article: a 12 column grid instead of a stacked column */
@@ -21,12 +27,14 @@
 .lead h2 {
   grid-column: 1 / 9;
   max-width: none;
-  font-size: clamp(2.75rem, 4vw, 4.5rem);
+  font-size: clamp(3rem, 6vw, 7rem);
 }
 
 .lead-teaser {
   grid-column: 1 / 7;
-  max-width: none;
+  /* A sensible reading line length (about 60 to 70 characters), even
+     though the grid column it sits in can grow much wider than that */
+  max-width: 65ch;
   align-self: center;
   margin: 0;
 }
@@ -53,7 +61,20 @@
 }
 
 .stat dd {
-  font-size: clamp(2rem, 2.6vw, 3rem);
+  font-size: clamp(2rem, 3.2vw, 4rem);
+}
+
+/* A stat with no real number yet reads as a small label instead of
+   trying to fit "Coming soon" at the large number size, where it
+   wraps onto two lines. Remove this class once the real figure is in. */
+.stat dd.is-pending {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  white-space: nowrap;
 }
 
 /* KvK record, plans, and guide: three columns with vertical rules */

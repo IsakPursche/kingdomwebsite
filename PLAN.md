@@ -18,6 +18,8 @@
 - [x] Desktop layout fitted to wide screens, mobile layout kept intact,
       with the split at 960px (`css/tokens.css`, `css/mobile.css`,
       `css/desktop.css`)
+- [x] Fluid desktop container (about 1680px max width, scaling side
+      padding) so wide screens do not sit in a narrow fixed column
 - [ ] Navigation shared across pages (currently single page anchors)
 
 ### Content still needed on the homepage
@@ -28,7 +30,9 @@ available:
 
 - [ ] Masthead tagline (currently a plain functional line, not a final one)
 - [ ] First newsletter issue: headline, teaser, issue number, and date
-- [ ] Stats: power, kills, active players, kingdom rank
+- [ ] Stats: power, kills, active players, kingdom rank (remove the
+      `is-pending` class from each stat's `<dd>` in `index.html` once a
+      real number is in, so it uses the large number style)
 - [ ] KvK record (results for each KvK so far)
 - [ ] Plans ahead paragraph
 - [ ] Early game guide (and the guide page itself)
