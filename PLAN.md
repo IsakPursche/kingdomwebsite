@@ -90,3 +90,41 @@ available:
 
 - [ ] Richer Discord integration (e.g. live widget), pending approval of any
       external script/dependency this would require
+
+## Backlog
+
+- [ ] Project page at the domain root, kingdom site in an unlisted preview
+      path, until the kingdom opens in March.
+
+  Context: the kingdom does not open until March. Until then,
+  kingdom4321.com should show a static page for a separate project,
+  completely independent from the kingdom website. The kingdom website
+  keeps being developed in the meantime, and other admins need to be able
+  to see it.
+
+  Plan:
+  1. The root of the domain (`index.html`) becomes a simple static project
+     page: a short project description and one big, prominent "Join"
+     button, similar in spirit to the current placeholder. Ask Isak for the
+     project name, the description text, and the join link before building
+     it. Do not invent any of it.
+  2. The current kingdom homepage and all its assets move into an unlisted
+     subfolder (a non-obvious path Isak will choose, for admin preview
+     only). It must work from the subfolder: check every asset path, font
+     path, stylesheet link, and the 404 page.
+  3. The preview must not be indexed: add a noindex meta tag to every page
+     in it. Do not list the path in `robots.txt`, since that would publish
+     it. Do not link to it from the project page.
+  4. An unlisted path is not secret: the repo is public, so nobody should
+     put anything sensitive there. It is only a way for admins to look at
+     the design in progress.
+  5. In March: swap them. The kingdom site moves to the domain root, and
+     the project page moves to its own place (a subfolder such as
+     `/project`, or its own domain or repo, to be decided then). Keep
+     `CNAME` and `.nojekyll` in place throughout.
+  6. Add a short admin facing note to README.md about how to reach the
+     preview, without writing the path in the README, since the repo is
+     public. Isak will share the path privately.
+
+- [ ] Make the stats numbers stand out more: bigger, and in the main
+      foreground text color instead of the muted one.

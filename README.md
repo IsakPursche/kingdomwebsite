@@ -97,3 +97,6 @@ Then visit http://localhost:8000 in your browser.
 - News / announcements
 - Gallery
 - Deeper Discord integration
+- Project page at the domain root with the kingdom site moved into an
+  unlisted preview folder until the March opening (see PLAN.md backlog)
+- Bigger, higher contrast stats numbers

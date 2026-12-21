@@ -7,6 +7,14 @@ Guidance for Claude Code sessions working on this project.
 Kingdom 4321's website: a static site hosted on GitHub Pages at the custom
 domain **kingdom4321.com**. Repo: `IsakPursche/kingdomwebsite`.
 
+## Site structure decision
+
+Until the March opening, the domain root is a separate project's page, and
+the kingdom site lives in an unlisted preview folder for admin eyes only
+(see the backlog item in PLAN.md for the full plan). Any work on the
+kingdom site happens inside that folder once the restructure is done.
+Until then, work as usual at the domain root.
+
 ## Development Rules
 
 **Writing and punctuation**
