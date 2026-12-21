@@ -18,13 +18,17 @@ One `index.html` serves every screen size. The CSS is split into
 (loaded only at 960px and up, so it overrides `mobile.css` above that
 width). `404.html` uses the same three files.
 
-At 960px and up the homepage becomes a two column layout: a main
-column (masthead, nav, lead section, the three record and plans
-columns, and the footer) beside a sticky right rail (a stats panel and
-a migration panel). `main#content` uses `display: contents` on desktop
-so those sections can sit beside the header and footer in one CSS grid,
-without changing their order in the HTML, which is what mobile still
-reads top to bottom.
+`index.html` wraps the page in `.page-shell`, with two real children:
+`.main-column` (masthead, nav, lead section, the three record and
+plans columns, and the footer) and `.rail-content` (a stats panel and
+a migration panel). Below 1200px, `css/mobile.css` flattens both
+wrappers with `display: contents` and gives every section an explicit
+flex `order`, so the page reads top to bottom exactly as it always
+has: lead, stats, columns, migrate. At 1200px and up, `css/desktop.css`
+turns `.page-shell` into two real flex columns, with `.rail-content`
+stretched to the full page height so its stats panel (sticky to the
+top) and migration panel (sticky to the bottom) both stay in view for
+the whole scroll.
 
 ## Local preview (PowerShell)
 
@@ -72,6 +76,17 @@ Then visit http://localhost:8000 in your browser.
   column, and seven placeholder nav links ("Place") to see how a busier
   nav wraps; both are hidden on mobile by the HTML `hidden` attribute
   and only switched on in `css/desktop.css`.
+- 2026-12-21: Fixed three defects in that rail (it was far wider than
+  its clamp cap, the migration panel scrolled out of view instead of
+  staying put, and its top rule did not line up with the masthead
+  rule). The CSS grid trick behind it had a real limitation (a Chromium
+  quirk where a row-spanning sticky item inflates the first row it
+  spans), so the structure changed to plain flexbox: `.page-shell` now
+  wraps two real siblings, `.main-column` and `.rail-content`, which
+  needed `css/mobile.css` edits too (flattened with `display: contents`
+  and given an explicit order, so mobile still renders pixel identical
+  to before). Below 1200px wide, the rail stacks under the lead section
+  in normal flow; at 1200px and up it is the sticky two column layout.
 
 ## Planned features
 

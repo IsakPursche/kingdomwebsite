@@ -1,14 +1,16 @@
 /* Desktop layout. Loaded only at 960px and up (see the media attribute
-   on its <link> in the HTML). Rebuilt around a right rail: the stats
-   and migration panels move out of the main column and become a
-   sticky column beside it. mobile.css is left untouched; main#content
-   is flattened with display: contents so its sections (lead, stats,
-   columns, migrate) become direct grid items alongside the header and
-   footer, in the same document order as the mobile layout. */
+   on its <link> in the HTML).
 
-main#content {
-  display: contents;
-}
+   Structure: .page-shell wraps two real siblings in the HTML,
+   .main-column (header, lead, columns, footer) and .rail-content
+   (stats, migrate). mobile.css flattens both of those wrappers with
+   display: contents and uses flex order to render every section in
+   its original sequence; here, from 1200px up, they become actual
+   flex columns instead, one of them a sticky rail. Below 1200px there
+   is not enough room for a readable rail, so this file leaves
+   mobile.css's stacked, flattened layout in place and only applies
+   the few rules (wrap width, lead grid, column rules, nav
+   placeholders) that already read fine at that width. */
 
 /* With the seven placeholder nav links, the nav row and the toggle
    button can wrap onto their own lines. An absolutely positioned
@@ -20,70 +22,80 @@ main#content {
   margin-top: 0.75rem;
 }
 
-body {
-  display: grid;
-  grid-template-columns: minmax(0, min(1240px, 1fr)) clamp(340px, 24vw, 424px);
-  justify-content: space-between;
-  align-items: start;
-  max-width: 1800px;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
 .wrap {
   max-width: 1240px;
   padding-inline: 3rem;
 }
 
-/* Main column: one grid row each, stacked in column 1, in the same
-   order they already appear in the document */
-.site-header {
-  grid-column: 1;
-  grid-row: 1;
+/* Lead article: a 12 column grid instead of a stacked column */
+.lead .wrap {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 2rem;
+  row-gap: 1.5rem;
 }
 
-.lead {
-  grid-column: 1;
-  grid-row: 2;
+.lead .kicker {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
 }
 
-.columns {
-  grid-column: 1;
-  grid-row: 3;
-}
-
-.site-footer {
-  grid-column: 1;
-  grid-row: 4;
-}
-
-/* Right rail: stats stays in view while the header and lead scroll by,
-   migration stays in view while the columns and footer scroll by, so
-   something from the rail is always close to the top of the screen */
-.stats {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: start;
-  position: sticky;
-  top: 1rem;
-}
-
-.migrate {
-  grid-column: 2;
-  grid-row: 3 / 5;
-  align-self: start;
-  position: sticky;
-  top: 1rem;
-}
-
-.stats-wrap,
-.migrate .wrap {
+.lead h2 {
+  grid-column: 1 / 9;
   max-width: none;
-  padding-inline: 2rem 0;
+  font-size: clamp(2.75rem, 4vw, 4.5rem);
 }
 
+.lead-teaser {
+  grid-column: 1 / 7;
+  max-width: none;
+  align-self: center;
+  margin: 0;
+}
+
+.actions {
+  grid-column: 7 / 13;
+  align-self: center;
+  justify-content: flex-end;
+}
+
+/* KvK record, plans, and guide: three columns with vertical rules */
+.columns-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.column {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+  padding-top: 0;
+  border-top: none;
+}
+
+.column:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Nav row: seven placeholder links, hidden on mobile by the native
+   hidden attribute, shown here. Remove them before the site goes
+   public (see PLAN.md) */
+.nav-placeholder {
+  display: block;
+}
+
+.nav-placeholder span {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+
+/* Rail-specific typography, same at 960 to 1199 (stacked, in
+   mobile.css's flattened order) and at 1200 and up (a real rail) */
 .stats-wrap {
-  border-bottom: none;
   padding-block: 1.25rem 0;
 }
 
@@ -122,8 +134,6 @@ body {
   margin: 0;
 }
 
-/* Migration panel: stacked, not the three column row the mobile and
-   older desktop layouts used */
 .migrate-box {
   display: flex;
   flex-direction: column;
@@ -147,79 +157,103 @@ body {
   text-align: center;
 }
 
-/* KvK record, plans, and guide: three columns with vertical rules */
-.columns-grid {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
+/* From 1200px up: the real two column shell, a fixed width main
+   column and a sticky right rail. Below this, .page-shell stays the
+   flattened, ordered flex column mobile.css set up, so stats and
+   migrate simply stack under the lead section and above the columns,
+   in normal flow. */
+@media (min-width: 1200px) {
+  .page-shell {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    max-width: 1800px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .main-column {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 1240px;
+    position: relative;
+  }
+
+  /* Decorative stripes, one at the main column's left edge and one at
+     its right edge (the boundary with the rail) */
+  .stripe {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  .stripe-left {
+    left: 0;
+  }
+
+  .stripe-right {
+    right: 0;
+  }
+
+  #content {
+    display: block;
+  }
+
+  /* Both panels are pinned independently (not one shared flex block)
+     because .rail-content is stretched by .page-shell's align-items:
+     stretch to span the full page height, which is what lets each
+     panel's own position: sticky stay active for the whole scroll
+     instead of just the height of its own content. 46.53px is the
+     measured height of the topbar's 4px rule (the outer edge of its
+     border-bottom) at both 1920px and 1440px wide; it does not change
+     with viewport width, so the gap above the rail, the gap between
+     its two panels, and the gap below it are all that same 46.53px,
+     and the stats panel's own 4px rule lines up with the topbar's
+     rule exactly at scroll position 0. Re-measure .topbar's rendered
+     bottom if its CSS changes. */
+  .rail-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 46.53px;
+    flex: 0 0 clamp(340px, 24vw, 424px);
+    padding-left: 2rem;
+  }
+
+  .stats {
+    position: sticky;
+    top: 46.53px;
+  }
+
+  .migrate {
+    position: sticky;
+    bottom: 46.53px;
+  }
+
+  /* A short window cannot fit both sticky panels without them
+     colliding, so they just flow normally, one above the other. */
+  @media (max-height: 799px) {
+    .stats,
+    .migrate {
+      position: static;
+    }
+  }
+
+  .stats-wrap,
+  .migrate .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .stats-wrap {
+    border-bottom: none;
+  }
 }
 
-.column {
-  padding-left: 1.75rem;
-  border-left: 1px solid var(--rule);
-  padding-top: 0;
-  border-top: none;
-}
-
-.column:first-child {
-  padding-left: 0;
-  border-left: none;
-}
-
-/* Lead article: a 12 column grid instead of a stacked column */
-.lead .wrap {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: 2rem;
-  row-gap: 1.5rem;
-}
-
-.lead .kicker {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
-}
-
-.lead h2 {
-  grid-column: 1 / 9;
-  max-width: none;
-  font-size: clamp(2.75rem, 4vw, 4.5rem);
-}
-
-.lead-teaser {
-  grid-column: 1 / 7;
-  max-width: none;
-  align-self: center;
-  margin: 0;
-}
-
-.actions {
-  grid-column: 7 / 13;
-  align-self: center;
-  justify-content: flex-end;
-}
-
-/* Nav row: seven placeholder links, hidden on mobile by the native
-   hidden attribute, shown here. Remove them before the site goes
-   public (see PLAN.md) */
-.nav-placeholder {
-  display: block;
-}
-
-.nav-placeholder span {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.85rem;
-  color: var(--mute);
-}
-
-/* Decorative stripes either side of the main column. Hidden on mobile
-   by the native hidden attribute, shown here. */
 .stripe {
-  display: block;
-  grid-column: 1;
-  grid-row: 1 / 5;
-  align-self: stretch;
   width: 1px;
   background: linear-gradient(
     to bottom,
@@ -229,12 +263,4 @@ body {
     transparent 100%
   );
   pointer-events: none;
-}
-
-.stripe-left {
-  justify-self: start;
-}
-
-.stripe-right {
-  justify-self: end;
 }

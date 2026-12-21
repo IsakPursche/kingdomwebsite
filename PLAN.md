@@ -21,6 +21,20 @@
 - [x] Desktop rail layout: stats and migration panels moved into a
       sticky right rail beside the main column, with decorative
       fading stripes either side of the main column
+- [x] Fixed three rail defects: the rail was rendering far wider than
+      its clamp(340px, 24vw, 424px) cap, the migration panel scrolled
+      away instead of staying in view with stats, and the stats
+      panel's rule did not line up with the masthead rule. Restructured
+      `index.html` into `.page-shell` > `.main-column` (header, lead,
+      columns, footer) and `.rail-content` (stats, migrate) as real
+      siblings, which needed `css/mobile.css` edits too: a flex column
+      with `display: contents` on both wrappers and explicit `order`
+      values, so mobile still renders the exact sequence it always has
+      (verified pixel identical at 390px). Below 1200px wide,
+      `.page-shell` stays in that flattened, ordered layout (so stats
+      and migrate just stack under the lead section, in normal flow,
+      no stripes); at 1200px and up, `css/desktop.css` turns it into
+      two real flex columns, one of them the sticky rail
 - [ ] Navigation shared across pages (currently single page anchors)
 - [ ] Remove the seven placeholder "Place" nav links in `index.html`
       (`.nav-placeholder` list items) before the site goes public, or

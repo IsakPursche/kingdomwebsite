@@ -1,6 +1,48 @@
 /* Mobile first layout. Unconditional: this is the baseline below the
    960px breakpoint, overridden selectively by desktop.css above it. */
 
+/* On desktop, header/lead/columns/footer live inside .main-column and
+   stats/migrate live inside .rail-content, as actual siblings in the
+   HTML so they can become two real flex columns (one of them sticky).
+   On mobile there is no rail: .page-shell is a flex column, and both
+   wrappers are flattened with display: contents so every section
+   becomes an independent flex item of .page-shell, each given the
+   order it has always rendered in (lead, stats, columns, migrate). */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-column,
+#content,
+.rail-content {
+  display: contents;
+}
+
+.site-header {
+  order: 1;
+}
+
+.lead {
+  order: 2;
+}
+
+.stats {
+  order: 3;
+}
+
+.columns {
+  order: 4;
+}
+
+.migrate {
+  order: 5;
+}
+
+.site-footer {
+  order: 6;
+}
+
 .wrap {
   padding-inline: 1.5rem;
 }
