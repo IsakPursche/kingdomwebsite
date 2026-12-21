@@ -92,10 +92,22 @@ works the same way, served from the same local server.
   moved the kingdom site to an unlisted preview path (see PLAN.md
   backlog). Self hosted Pixelify Sans and Nunito for the project page.
   Converted the project's reference JPGs to PNG (cleaning up JPEG noise
-  in the black background and removing the banner's baked-in smoke so it
-  does not double with the new animated puffs). Rewrote the root
-  `404.html` to match the project page's look. Fixed the kingdom site's
-  font paths to be root-absolute after the move.
+  in the black background and removing the banner's baked-in smoke).
+  Rewrote the root `404.html` to match the project page's look. Fixed
+  the kingdom site's font paths to be root-absolute after the move.
+- 2026-12-21: First round of fixes on the project page. Sped the intro
+  up a lot (about 3.5s total, every timing now in one constants block at
+  the top of `js/project.js`). Removed the animated smoke puffs around
+  the banner entirely, markup, CSS, and keyframes (they looked fake and
+  showed a visible dark box around each puff); the intro still uses
+  `smoke.png` for its brief one-shot puff right after the explosion.
+  Rebuilt the background: stars and hills are now small inline SVG data
+  URIs animated with `transform` only (`will-change: transform`, linear,
+  no `steps()`), instead of animating box-shadow/clip-path, since that
+  was causing visible jank. On desktop, from about 900px wide (and tall
+  enough), the whole page now fits one screen with no scrollbar: sizes
+  are `clamp()`ed off the viewport so text shrinks instead of overflowing
+  or getting clipped; below that it scrolls normally.
 
 ## Planned features
 

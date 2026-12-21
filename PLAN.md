@@ -104,11 +104,14 @@ available:
   an unlisted preview path.
 
   Done:
-  1. The root `index.html` is now the project page: banner with an
-     animated smoke effect, a 2x2 info grid, a centered Discord join
-     button, animated stepped background (stars and hills), and a
-     countdown/explosion/logo-landing intro that plays once per session
-     (`css/project.css`, `js/project.js`).
+  1. The root `index.html` is now the project page: banner, a 2x2 info
+     grid, a centered Discord join button, an animated background (stars
+     and hills, transform only so it stays smooth), and a fast (about
+     3.5s) countdown/explosion/logo-landing intro that plays once per
+     session (`css/project.css`, `js/project.js`). On desktop (roughly
+     900px and up, with enough height) the whole page fits on one screen
+     with no scrolling, sized off the viewport with `clamp()`. Below that
+     it scrolls normally, stacked.
   2. The kingdom homepage and its CSS/JS moved into an unlisted subfolder
      (Isak has the path; ask him for it privately, it is intentionally not
      written here). Font `url()`s in its `tokens.css` were changed to
@@ -127,11 +130,13 @@ available:
      written in README.md, CLAUDE.md, or anywhere else in the repo.
 
   Notes for later:
-  - The banner's smoke puffs are plain CSS animated boxes built from
-    `assets/project/smoke.png`, structured as a repeatable `.smoke-puff`
-    block (three per side) specifically so the source image can later be
-    swapped for a hand-painted frame sequence without restructuring the
-    markup or CSS.
+  - The animated smoke puffs around the banner were removed on purpose:
+    the ring shaped reference image looked fake once animated, and showed
+    a visible dark square box around each puff. `assets/project/smoke.png`
+    is kept only for the one-shot puff in the intro sequence (right after
+    the explosion), not for anything persistent on the page. A future
+    version needs real hand painted smoke frames around the banner
+    instead of reusing that ring image.
   - An aqua palette variant of the project page design was tried and
     rejected during review. Pink is final.
 
