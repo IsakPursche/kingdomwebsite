@@ -7,8 +7,11 @@
     READY_TIMEOUT_MS: 1500, // safety cap on waiting for images/fonts
     START_DELAY_MS: 400, // plain black before the first digit appears
     COUNTDOWN_FRAME_MS: 450, // each of 4, 3, 2, 1
-    EXPLOSION_FRAME_MS: 70, // each of boomstart, boom, boomend
-    FLASH_MS: 70, // white flash held during the boom frame
+    POST_COUNTDOWN_PAUSE_MS: 150, // plain black after the 1, before the boom
+    BOOMSTART_MS: 200,
+    BOOM_MS: 260,
+    BOOMEND_MS: 240,
+    FLASH_MS: 120, // white flash held during the boom frame
     LOGO_FLIP_MS: 500, // explosion center -> real banner position
     OVERLAY_FADE_MS: 250, // overlay opacity to 0 once landed
   };
@@ -184,21 +187,33 @@
     showFrame(0);
   }
 
+  function showExplosionFrame(src, durationMs) {
+    explosionImg.src = src;
+    restartAnimation(explosionImg);
+    // Set after the restart (which clears the animation shorthand
+    // entirely) so this duration override actually sticks instead of
+    // being wiped by that reset.
+    explosionImg.style.animationDuration = durationMs + "ms";
+  }
+
   function runExplosion(onDone) {
-    var f = INTRO.EXPLOSION_FRAME_MS;
+    var boomstartMs = INTRO.BOOMSTART_MS;
+    var boomMs = INTRO.BOOM_MS;
+    var boomendMs = INTRO.BOOMEND_MS;
+
     explosionImg.hidden = false;
-    explosionImg.src = "assets/project/boomstart.png";
+    showExplosionFrame("assets/project/boomstart.png", boomstartMs);
     flash.classList.add("is-active");
-    after(Math.min(INTRO.FLASH_MS, f), function () {
+    after(INTRO.FLASH_MS, function () {
       flash.classList.remove("is-active");
     });
-    after(f, function () {
-      explosionImg.src = "assets/project/boom.png";
+    after(boomstartMs, function () {
+      showExplosionFrame("assets/project/boom.png", boomMs);
     });
-    after(f * 2, function () {
-      explosionImg.src = "assets/project/boomend.png";
+    after(boomstartMs + boomMs, function () {
+      showExplosionFrame("assets/project/boomend.png", boomendMs);
     });
-    after(f * 3, function () {
+    after(boomstartMs + boomMs + boomendMs, function () {
       explosionImg.hidden = true;
       onDone();
     });
@@ -245,9 +260,11 @@
     }
     after(INTRO.START_DELAY_MS, function () {
       runCountdown(function () {
-        runExplosion(function () {
-          runLogoLanding(function () {
-            finish(false);
+        after(INTRO.POST_COUNTDOWN_PAUSE_MS, function () {
+          runExplosion(function () {
+            runLogoLanding(function () {
+              finish(false);
+            });
           });
         });
       });
