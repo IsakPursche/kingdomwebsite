@@ -163,6 +163,18 @@
    migrate simply stack under the lead section and above the columns,
    in normal flow. */
 @media (min-width: 1200px) {
+  /* The height of the main column's top line, "Newsletter of the
+     kingdom" / "Issue": .topbar's padding-block (0.85rem top and
+     bottom) plus its text's own line height (line-height 1.55 against
+     .mono-label's 0.78rem font-size), the same values .topbar and
+     .mono-label use in tokens.css. This is the single source for the
+     rail's top and bottom offsets below, so the stats panel's 4px
+     rule and the topbar's 4px rule cannot drift apart. Update this
+     formula if .topbar's or .mono-label's sizing ever changes. */
+  :root {
+    --topbar-rule-offset: calc(0.85rem * 2 + 0.78rem * 1.55);
+  }
+
   .page-shell {
     display: flex;
     flex-direction: row;
@@ -220,31 +232,28 @@
      because .rail-content is stretched by .page-shell's align-items:
      stretch to span the full page height, which is what lets each
      panel's own position: sticky stay active for the whole scroll
-     instead of just the height of its own content. 46.53px is the
-     measured height of the topbar's 4px rule (the outer edge of its
-     border-bottom) at both 1920px and 1440px wide; it does not change
-     with viewport width, so the gap above the rail, the gap between
-     its two panels, and the gap below it are all that same 46.53px,
-     and the stats panel's own 4px rule lines up with the topbar's
-     rule exactly at scroll position 0. Re-measure .topbar's rendered
-     bottom if its CSS changes. */
+     instead of just the height of its own content. --topbar-rule-offset
+     does not change with viewport width, so the gap above the rail,
+     the gap between its two panels, and the gap below it are all that
+     same value, and the stats panel's own 4px rule lines up with the
+     topbar's rule exactly at scroll position 0. */
   .rail-content {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 46.53px;
+    gap: var(--topbar-rule-offset);
     flex: 0 0 clamp(340px, 24vw, 424px);
     padding-left: 2rem;
   }
 
   .stats {
     position: sticky;
-    top: 46.53px;
+    top: var(--topbar-rule-offset);
   }
 
   .migrate {
     position: sticky;
-    bottom: 46.53px;
+    bottom: var(--topbar-rule-offset);
   }
 
   /* A short window cannot fit both sticky panels without them
@@ -262,8 +271,19 @@
     padding-inline: 0;
   }
 
+  /* Centered under the stats panel's 4px rule: the heading, each
+     stat's label and value, and the scan line. text-align is
+     inherited, so this one declaration centers all of them. */
   .stats-wrap {
     border-bottom: none;
+    text-align: center;
+  }
+
+  /* A thin divider between the two stat rows, matching the grid gap
+     on either side of it */
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
   }
 
   /* Temporary: gives the page enough scroll room to check that the
