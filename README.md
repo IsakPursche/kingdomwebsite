@@ -16,9 +16,7 @@ One `index.html` serves every screen size. The CSS is split into
 `css/tokens.css` (colors, fonts, shared base styles), `css/mobile.css`
 (the mobile first layout, loaded unconditionally), and `css/desktop.css`
 (loaded only at 960px and up, so it overrides `mobile.css` above that
-width). `404.html` uses the same three files. The desktop container is
-fluid: a max width of about 1680px with side padding that scales with
-the viewport, so wide screens are not left with large empty margins.
+width). `404.html` uses the same three files.
 
 ## Local preview (PowerShell)
 
@@ -58,14 +56,6 @@ Then visit http://localhost:8000 in your browser.
   staying inside the page container, and gave the lead section, stats
   strip, record and plans columns, and migration box a layout fitted to
   wide screens.
-- 2026-12-21: Fixed the large empty side margins on wide screens. The
-  desktop container is now fluid (about 1680px max width, side padding
-  that scales with the viewport) instead of a fixed 1200px. Scaled up
-  the masthead, lead headline, and stat numbers with `clamp()` so they
-  grow with the screen, capped the teaser paragraph to a sensible
-  reading width, and gave the "Coming soon" stat placeholders a small
-  label style so they stay on one line (swap back to the large number
-  style once real figures exist).
 
 ## Planned features
 
