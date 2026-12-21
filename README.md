@@ -18,6 +18,14 @@ One `index.html` serves every screen size. The CSS is split into
 (loaded only at 960px and up, so it overrides `mobile.css` above that
 width). `404.html` uses the same three files.
 
+At 960px and up the homepage becomes a two column layout: a main
+column (masthead, nav, lead section, the three record and plans
+columns, and the footer) beside a sticky right rail (a stats panel and
+a migration panel). `main#content` uses `display: contents` on desktop
+so those sections can sit beside the header and footer in one CSS grid,
+without changing their order in the HTML, which is what mobile still
+reads top to bottom.
+
 ## Local preview (PowerShell)
 
 Either open the file directly:
@@ -56,6 +64,14 @@ Then visit http://localhost:8000 in your browser.
   staying inside the page container, and gave the lead section, stats
   strip, record and plans columns, and migration box a layout fitted to
   wide screens.
+- 2026-12-21: Rebuilt the desktop layout again around a right rail
+  (`css/desktop.css` and `index.html` only, `css/mobile.css` untouched).
+  The stats panel ("The kingdom today") and the migration panel now sit
+  in a sticky column beside the main content instead of running full
+  width. Added two decorative fading stripes either side of the main
+  column, and seven placeholder nav links ("Place") to see how a busier
+  nav wraps; both are hidden on mobile by the HTML `hidden` attribute
+  and only switched on in `css/desktop.css`.
 
 ## Planned features
 

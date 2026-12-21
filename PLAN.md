@@ -18,7 +18,13 @@
 - [x] Desktop layout fitted to wide screens, mobile layout kept intact,
       with the split at 960px (`css/tokens.css`, `css/mobile.css`,
       `css/desktop.css`)
+- [x] Desktop rail layout: stats and migration panels moved into a
+      sticky right rail beside the main column, with decorative
+      fading stripes either side of the main column
 - [ ] Navigation shared across pages (currently single page anchors)
+- [ ] Remove the seven placeholder "Place" nav links in `index.html`
+      (`.nav-placeholder` list items) before the site goes public, or
+      replace them with real nav items once more pages exist
 
 ### Content still needed on the homepage
 
@@ -28,7 +34,11 @@ available:
 
 - [ ] Masthead tagline (currently a plain functional line, not a final one)
 - [ ] First newsletter issue: headline, teaser, issue number, and date
-- [ ] Stats: power, kills, active players, kingdom rank
+- [ ] Stats: power, kills, active players, kingdom rank (remove the
+      `is-pending` class from each stat's `<dd>` in `index.html` once a
+      real number is in, so it uses the large number style)
+- [ ] Scan time for the rail stats panel ("Scanning is not set up yet"
+      placeholder in `index.html`), once an automated scan exists
 - [ ] KvK record (results for each KvK so far)
 - [ ] Plans ahead paragraph
 - [ ] Early game guide (and the guide page itself)

@@ -1,8 +1,168 @@
 /* Desktop layout. Loaded only at 960px and up (see the media attribute
-   on its <link> in the HTML), so every rule here overrides mobile.css. */
+   on its <link> in the HTML). Rebuilt around a right rail: the stats
+   and migration panels move out of the main column and become a
+   sticky column beside it. mobile.css is left untouched; main#content
+   is flattened with display: contents so its sections (lead, stats,
+   columns, migrate) become direct grid items alongside the header and
+   footer, in the same document order as the mobile layout. */
+
+main#content {
+  display: contents;
+}
+
+/* With the seven placeholder nav links, the nav row and the toggle
+   button can wrap onto their own lines. An absolutely positioned
+   prompt anchored to the toggle would then overlap the lead headline
+   below it, so on desktop it flows in normal document flow instead,
+   growing the header row rather than floating over the content. */
+.theme-prompt {
+  position: static;
+  margin-top: 0.75rem;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, min(1240px, 1fr)) clamp(340px, 24vw, 424px);
+  justify-content: space-between;
+  align-items: start;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
 
 .wrap {
-  padding-inline: 2rem;
+  max-width: 1240px;
+  padding-inline: 3rem;
+}
+
+/* Main column: one grid row each, stacked in column 1, in the same
+   order they already appear in the document */
+.site-header {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.lead {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.columns {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.site-footer {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+/* Right rail: stats stays in view while the header and lead scroll by,
+   migration stays in view while the columns and footer scroll by, so
+   something from the rail is always close to the top of the screen */
+.stats {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}
+
+.migrate {
+  grid-column: 2;
+  grid-row: 3 / 5;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}
+
+.stats-wrap,
+.migrate .wrap {
+  max-width: none;
+  padding-inline: 2rem 0;
+}
+
+.stats-wrap {
+  border-bottom: none;
+  padding-block: 1.25rem 0;
+}
+
+.rail-heading {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  margin: 0 0 1.25rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat dd {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.stat dd.is-pending {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.rail-scan {
+  display: block;
+  margin: 0;
+}
+
+/* Migration panel: stacked, not the three column row the mobile and
+   older desktop layouts used */
+.migrate-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.migrate-label {
+  display: block;
+  color: var(--accent-text);
+  margin: 0;
+}
+
+.migrate-intro h2 {
+  font-size: 1.35rem;
+}
+
+.migrate .button-filled {
+  width: 100%;
+  text-align: center;
+}
+
+/* KvK record, plans, and guide: three columns with vertical rules */
+.columns-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.column {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+  padding-top: 0;
+  border-top: none;
+}
+
+.column:first-child {
+  padding-left: 0;
+  border-left: none;
 }
 
 /* Lead article: a 12 column grid instead of a stacked column */
@@ -37,45 +197,44 @@
   justify-content: flex-end;
 }
 
-/* Stats: four columns with hairline dividers, larger numbers */
-.stats-grid {
-  grid-template-columns: repeat(4, 1fr);
+/* Nav row: seven placeholder links, hidden on mobile by the native
+   hidden attribute, shown here. Remove them before the site goes
+   public (see PLAN.md) */
+.nav-placeholder {
+  display: block;
 }
 
-.stat {
-  border-left: 1px solid var(--rule);
-  padding-left: 1.75rem;
+.nav-placeholder span {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  color: var(--mute);
 }
 
-.stat:first-child {
-  border-left: none;
-  padding-left: 0;
+/* Decorative stripes either side of the main column. Hidden on mobile
+   by the native hidden attribute, shown here. */
+.stripe {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / 5;
+  align-self: stretch;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--rule) 16%,
+    var(--rule) 84%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
-.stat dd {
-  font-size: clamp(2rem, 2.6vw, 3rem);
+.stripe-left {
+  justify-self: start;
 }
 
-/* KvK record, plans, and guide: three columns with vertical rules */
-.columns-grid {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-}
-
-.column {
-  padding-left: 1.75rem;
-  border-left: 1px solid var(--rule);
-  padding-top: 0;
-  border-top: none;
-}
-
-.column:first-child {
-  padding-left: 0;
-  border-left: none;
-}
-
-/* Migration box: heading, requirements, and button in one row */
-.migrate-box {
-  grid-template-columns: 1.1fr 1fr auto;
-  justify-items: stretch;
+.stripe-right {
+  justify-self: end;
 }

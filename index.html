@@ -52,6 +52,13 @@
           <li><a href="#plans">Plans</a></li>
           <li><a href="#guide">Guide</a></li>
           <li><a class="nav-accent" href="#migrate">Migrate</a></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
+          <li class="nav-placeholder" hidden><span aria-hidden="true">Place</span></li>
         </ul>
       </nav>
 
@@ -92,24 +99,26 @@
     <section class="stats" id="stats" aria-labelledby="stats-heading">
       <div class="wrap stats-wrap">
         <h2 id="stats-heading" class="sr-only">Stats</h2>
+        <p class="rail-heading" aria-hidden="true" hidden>The kingdom today</p>
         <dl class="stats-grid">
           <div class="stat">
             <dt class="mono-label">Power</dt>
-            <dd>Coming soon</dd>
+            <dd class="is-pending">Coming soon</dd>
           </div>
           <div class="stat">
             <dt class="mono-label">Kills</dt>
-            <dd>Coming soon</dd>
+            <dd class="is-pending">Coming soon</dd>
           </div>
           <div class="stat">
             <dt class="mono-label">Active players</dt>
-            <dd>Coming soon</dd>
+            <dd class="is-pending">Coming soon</dd>
           </div>
           <div class="stat">
             <dt class="mono-label">Kingdom rank</dt>
-            <dd>Coming soon</dd>
+            <dd class="is-pending">Coming soon</dd>
           </div>
         </dl>
+        <p class="rail-scan mono-label" hidden>Scanning is not set up yet.</p>
       </div>
     </section>
 
@@ -135,6 +144,7 @@
     <section class="migrate" id="migrate" aria-labelledby="migrate-heading">
       <div class="wrap">
         <div class="migrate-box">
+          <p class="migrate-label mono-label" hidden>Migration</p>
           <div class="migrate-intro">
             <h2 id="migrate-heading">Thinking of migrating?</h2>
             <p>Migration requests are handled in Discord.</p>
@@ -145,6 +155,9 @@
       </div>
     </section>
   </main>
+
+  <div class="stripe stripe-left" aria-hidden="true" hidden></div>
+  <div class="stripe stripe-right" aria-hidden="true" hidden></div>
 
   <footer class="site-footer">
     <div class="wrap footer-wrap">
