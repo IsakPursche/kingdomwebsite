@@ -93,38 +93,47 @@ available:
 
 ## Backlog
 
-- [ ] Project page at the domain root, kingdom site in an unlisted preview
+- [x] Project page at the domain root, kingdom site in an unlisted preview
       path, until the kingdom opens in March.
 
   Context: the kingdom does not open until March. Until then,
-  kingdom4321.com should show a static page for a separate project,
+  kingdom4321.com shows a static page for a separate project ("Kingdom
+  4321", a pink pixel art design with a countdown and explosion intro),
   completely independent from the kingdom website. The kingdom website
-  keeps being developed in the meantime, and other admins need to be able
-  to see it.
+  keeps being developed in the meantime, and other admins can see it at
+  an unlisted preview path.
 
-  Plan:
-  1. The root of the domain (`index.html`) becomes a simple static project
-     page: a short project description and one big, prominent "Join"
-     button, similar in spirit to the current placeholder. Ask Isak for the
-     project name, the description text, and the join link before building
-     it. Do not invent any of it.
-  2. The current kingdom homepage and all its assets move into an unlisted
-     subfolder (a non-obvious path Isak will choose, for admin preview
-     only). It must work from the subfolder: check every asset path, font
-     path, stylesheet link, and the 404 page.
-  3. The preview must not be indexed: add a noindex meta tag to every page
-     in it. Do not list the path in `robots.txt`, since that would publish
-     it. Do not link to it from the project page.
-  4. An unlisted path is not secret: the repo is public, so nobody should
-     put anything sensitive there. It is only a way for admins to look at
-     the design in progress.
-  5. In March: swap them. The kingdom site moves to the domain root, and
-     the project page moves to its own place (a subfolder such as
-     `/project`, or its own domain or repo, to be decided then). Keep
+  Done:
+  1. The root `index.html` is now the project page: banner with an
+     animated smoke effect, a 2x2 info grid, a centered Discord join
+     button, animated stepped background (stars and hills), and a
+     countdown/explosion/logo-landing intro that plays once per session
+     (`css/project.css`, `js/project.js`).
+  2. The kingdom homepage and its CSS/JS moved into an unlisted subfolder
+     (Isak has the path; ask him for it privately, it is intentionally not
+     written here). Font `url()`s in its `tokens.css` were changed to
+     root-absolute (`/assets/fonts/...`) since fonts stayed shared at the
+     repo root rather than duplicating into the preview folder.
+  3. The preview's `index.html` has `<meta name="robots" content="noindex,
+     nofollow">`. The path is not in `robots.txt`, any sitemap, or the
+     project page.
+  4. (Still true: an unlisted path is not secret, the repo is public, so
+     nobody should put anything sensitive there.)
+  5. Still to do in March: swap them. The kingdom site moves to the domain
+     root, and the project page moves to its own place (a subfolder such
+     as `/project`, or its own domain or repo, to be decided then). Keep
      `CNAME` and `.nojekyll` in place throughout.
-  6. Add a short admin facing note to README.md about how to reach the
-     preview, without writing the path in the README, since the repo is
-     public. Isak will share the path privately.
+  6. Admins should ask Isak privately for the preview path; it is not
+     written in README.md, CLAUDE.md, or anywhere else in the repo.
+
+  Notes for later:
+  - The banner's smoke puffs are plain CSS animated boxes built from
+    `assets/project/smoke.png`, structured as a repeatable `.smoke-puff`
+    block (three per side) specifically so the source image can later be
+    swapped for a hand-painted frame sequence without restructuring the
+    markup or CSS.
+  - An aqua palette variant of the project page design was tried and
+    rejected during review. Pink is final.
 
 - [ ] Make the stats numbers stand out more: bigger, and in the main
       foreground text color instead of the muted one.

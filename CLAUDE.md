@@ -11,9 +11,10 @@ domain **kingdom4321.com**. Repo: `IsakPursche/kingdomwebsite`.
 
 Until the March opening, the domain root is a separate project's page, and
 the kingdom site lives in an unlisted preview folder for admin eyes only
-(see the backlog item in PLAN.md for the full plan). Any work on the
-kingdom site happens inside that folder once the restructure is done.
-Until then, work as usual at the domain root.
+(see the backlog item in PLAN.md for the full plan; the restructure is
+done). Any work on the kingdom site happens inside that preview folder.
+Work on the project page happens at the domain root. Ask Isak privately
+for the preview path, it is intentionally not written in this repo.
 
 ## Development Rules
 

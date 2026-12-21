@@ -1,51 +1,52 @@
 # Kingdom 4321
 
-The official website for Kingdom 4321.
-
 Live at: **https://kingdom4321.com**
 
 > This README is kept up to date continuously as the project grows. Claude
 > updates it after each meaningful piece of work.
+
+## What is live right now
+
+Until the kingdom opens in March, the domain root is a project page for
+"Kingdom 4321" (a separate, static page: banner, animated smoke, a 2x2
+info grid, and a Discord join button), not the kingdom's own site. The
+kingdom site itself is being developed in the meantime at an unlisted
+preview path. That path is deliberately not written anywhere in this
+repo (not here, not in `CLAUDE.md`, not in `robots.txt`); if you are an
+admin and need to see it, ask Isak privately for the link.
 
 ## Tech stack
 
 Plain static HTML, CSS, and JavaScript. No build step, no framework, no
 external dependencies. Hosted on GitHub Pages.
 
-One `index.html` serves every screen size. The CSS is split into
-`css/tokens.css` (colors, fonts, shared base styles), `css/mobile.css`
-(the mobile first layout, loaded unconditionally), and `css/desktop.css`
-(loaded only at 960px and up, so it overrides `mobile.css` above that
-width). `404.html` uses the same three files.
-
-`index.html` wraps the page in `.page-shell`, with two real children:
-`.main-column` (masthead, nav, lead section, the three record and
-plans columns, and the footer) and `.rail-content` (a stats panel and
-a migration panel). Below 1200px, `css/mobile.css` flattens both
-wrappers with `display: contents` and gives every section an explicit
-flex `order`, so the page reads top to bottom exactly as it always
-has: lead, stats, columns, migrate. At 1200px and up, `css/desktop.css`
-turns `.page-shell` into two real flex columns, with `.rail-content`
-stretched to the full page height so its stats panel (sticky to the
-top) and migration panel (sticky to the bottom) both stay in view for
-the whole scroll.
+- `index.html`, `css/project.css`, `js/project.js`: the project page
+  currently live at the domain root.
+- `404.html`: the site wide not-found page (GitHub Pages serves this one
+  file for any bad path on the whole domain), styled to match the
+  project page.
+- `assets/fonts/`: self hosted WOFF2 fonts shared by both the project
+  page and the kingdom site, referenced with root-absolute paths
+  (`/assets/fonts/...`) so they resolve the same from any depth.
+- `assets/project/`: the project page's pixel art (banner, countdown
+  digits, explosion frames, smoke), converted from the original
+  reference JPGs to PNG.
+- The kingdom site itself (its own `index.html`, `css/`, `script.js`)
+  lives at the unlisted preview path mentioned above. It keeps its own
+  mobile/desktop CSS split, theme toggle, and rail layout exactly as
+  before the move.
 
 ## Local preview (PowerShell)
 
-Either open the file directly:
-
-```powershell
-Invoke-Item .\index.html
-```
-
-Or serve it locally (recommended, so relative paths behave the same as on
-GitHub Pages):
+Serve the repo locally, so root-absolute paths behave the same as on
+GitHub Pages:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Then visit http://localhost:8000 in your browser.
+Then visit http://localhost:8000 for the project page. The preview path
+works the same way, served from the same local server.
 
 ## Completed
 
@@ -87,6 +88,14 @@ Then visit http://localhost:8000 in your browser.
   and given an explicit order, so mobile still renders pixel identical
   to before). Below 1200px wide, the rail stacks under the lead section
   in normal flow; at 1200px and up it is the sticky two column layout.
+- 2026-12-21: Built the project page now live at the domain root and
+  moved the kingdom site to an unlisted preview path (see PLAN.md
+  backlog). Self hosted Pixelify Sans and Nunito for the project page.
+  Converted the project's reference JPGs to PNG (cleaning up JPEG noise
+  in the black background and removing the banner's baked-in smoke so it
+  does not double with the new animated puffs). Rewrote the root
+  `404.html` to match the project page's look. Fixed the kingdom site's
+  font paths to be root-absolute after the move.
 
 ## Planned features
 
@@ -97,6 +106,6 @@ Then visit http://localhost:8000 in your browser.
 - News / announcements
 - Gallery
 - Deeper Discord integration
-- Project page at the domain root with the kingdom site moved into an
-  unlisted preview folder until the March opening (see PLAN.md backlog)
-- Bigger, higher contrast stats numbers
+- Bigger, higher contrast stats numbers (kingdom site)
+- The March swap: kingdom site back to the domain root, project page
+  moved to its own place (see PLAN.md backlog)
