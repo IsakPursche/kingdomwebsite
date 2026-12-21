@@ -2,18 +2,15 @@
   "use strict";
 
   // All intro timings live here so they can be tuned without hunting
-  // through the sequencing logic below. Total length (countdown through
-  // the logo landing, before the overlay fade) targets about 3.5s.
+  // through the sequencing logic below.
   var INTRO = {
+    READY_TIMEOUT_MS: 1500, // safety cap on waiting for images/fonts
+    START_DELAY_MS: 400, // plain black before the first digit appears
     COUNTDOWN_FRAME_MS: 450, // each of 4, 3, 2, 1
     EXPLOSION_FRAME_MS: 70, // each of boomstart, boom, boomend
     FLASH_MS: 70, // white flash held during the boom frame
-    PUFF_FADE_IN_MS: 150,
-    PUFF_HOLD_MS: 350,
-    PUFF_FADE_OUT_MS: 200,
     LOGO_FLIP_MS: 500, // explosion center -> real banner position
     OVERLAY_FADE_MS: 250, // overlay opacity to 0 once landed
-    PRELOAD_MAX_WAIT_MS: 400,
   };
 
   var STORAGE_KEY = "kd4321-intro-seen";
@@ -22,7 +19,6 @@
   var countdownImg = document.getElementById("introCountdown");
   var explosionImg = document.getElementById("introExplosion");
   var flash = document.getElementById("introFlash");
-  var puffImg = document.getElementById("introPuff");
   var logoImg = document.getElementById("introLogo");
   var skipBtn = document.getElementById("introSkip");
   var realBanner = document.getElementById("bannerImg");
@@ -34,6 +30,7 @@
   var reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
+
   var alreadySeen = false;
   try {
     alreadySeen = sessionStorage.getItem(STORAGE_KEY) === "1";
@@ -41,7 +38,27 @@
     /* storage unavailable, fall back to always playing once */
   }
 
-  if (reducedMotion || alreadySeen) {
+  var cameFromBackForward = false;
+  try {
+    var navEntries = performance.getEntriesByType("navigation");
+    cameFromBackForward =
+      (navEntries.length > 0 && navEntries[0].type === "back_forward") ||
+      (performance.navigation &&
+        performance.navigation.type === performance.navigation.TYPE_BACK_FORWARD);
+  } catch (e) {
+    /* Navigation Timing unavailable, skip this check */
+  }
+
+  // A page restored straight from the back/forward cache never re-runs
+  // this script, so this mainly guards the case where the cache missed
+  // but the browser still reports a back/forward navigation.
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      overlay.hidden = true;
+    }
+  });
+
+  if (reducedMotion || alreadySeen || cameFromBackForward) {
     overlay.hidden = true;
     return;
   }
@@ -104,40 +121,35 @@
     "assets/project/boomstart.png",
     "assets/project/boom.png",
     "assets/project/boomend.png",
-    "assets/project/smoke.png",
     "assets/project/banner.png",
   ];
 
-  function preload(sources, maxWait) {
+  function decodeImage(src) {
     return new Promise(function (resolve) {
-      var remaining = sources.length;
-      var done = false;
-
-      function settle() {
-        if (!done) {
-          done = true;
+      var img = new Image();
+      img.onload = function () {
+        if (img.decode) {
+          img.decode().then(resolve).catch(resolve);
+        } else {
           resolve();
         }
-      }
-
-      if (remaining === 0) {
-        settle();
-        return;
-      }
-
-      sources.forEach(function (src) {
-        var img = new Image();
-        img.onload = img.onerror = function () {
-          remaining -= 1;
-          if (remaining <= 0) {
-            settle();
-          }
-        };
-        img.src = src;
-      });
-
-      setTimeout(settle, maxWait);
+      };
+      img.onerror = resolve;
+      img.src = src;
     });
+  }
+
+  function whenReady(maxWait) {
+    var imagePromises = framesToPreload.map(decodeImage);
+    var fontsPromise =
+      document.fonts && document.fonts.ready
+        ? document.fonts.ready
+        : Promise.resolve();
+    var readyPromise = Promise.all(imagePromises.concat([fontsPromise]));
+    var timeoutPromise = new Promise(function (resolve) {
+      setTimeout(resolve, maxWait);
+    });
+    return Promise.race([readyPromise, timeoutPromise]);
   }
 
   function restartAnimation(el) {
@@ -192,23 +204,6 @@
     });
   }
 
-  function runPuff(onDone) {
-    var fadeIn = INTRO.PUFF_FADE_IN_MS;
-    var hold = INTRO.PUFF_HOLD_MS;
-    var fadeOut = INTRO.PUFF_FADE_OUT_MS;
-    puffImg.hidden = false;
-    after(10, function () {
-      puffImg.classList.add("is-visible");
-    });
-    after(fadeIn + hold, function () {
-      puffImg.classList.remove("is-visible");
-    });
-    after(fadeIn + hold + fadeOut, function () {
-      puffImg.hidden = true;
-      onDone();
-    });
-  }
-
   function runLogoLanding(onDone) {
     logoImg.hidden = false;
     logoImg.style.transition = "none";
@@ -244,13 +239,13 @@
     });
   }
 
-  preload(framesToPreload, INTRO.PRELOAD_MAX_WAIT_MS).then(function () {
+  whenReady(INTRO.READY_TIMEOUT_MS).then(function () {
     if (finished) {
       return;
     }
-    runCountdown(function () {
-      runExplosion(function () {
-        runPuff(function () {
+    after(INTRO.START_DELAY_MS, function () {
+      runCountdown(function () {
+        runExplosion(function () {
           runLogoLanding(function () {
             finish(false);
           });
