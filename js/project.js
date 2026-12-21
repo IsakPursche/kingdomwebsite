@@ -1,6 +1,21 @@
 (function () {
   "use strict";
 
+  // All intro timings live here so they can be tuned without hunting
+  // through the sequencing logic below. Total length (countdown through
+  // the logo landing, before the overlay fade) targets about 3.5s.
+  var INTRO = {
+    COUNTDOWN_FRAME_MS: 450, // each of 4, 3, 2, 1
+    EXPLOSION_FRAME_MS: 70, // each of boomstart, boom, boomend
+    FLASH_MS: 70, // white flash held during the boom frame
+    PUFF_FADE_IN_MS: 150,
+    PUFF_HOLD_MS: 350,
+    PUFF_FADE_OUT_MS: 200,
+    LOGO_FLIP_MS: 500, // explosion center -> real banner position
+    OVERLAY_FADE_MS: 250, // overlay opacity to 0 once landed
+    PRELOAD_MAX_WAIT_MS: 400,
+  };
+
   var STORAGE_KEY = "kd4321-intro-seen";
 
   var overlay = document.getElementById("introOverlay");
@@ -59,8 +74,9 @@
       return;
     }
 
+    overlay.style.transition = "opacity " + INTRO.OVERLAY_FADE_MS + "ms linear";
     overlay.style.opacity = "0";
-    after(650, function () {
+    after(INTRO.OVERLAY_FADE_MS + 50, function () {
       overlay.hidden = true;
     });
   }
@@ -148,7 +164,7 @@
       }
       countdownImg.src = frames[index];
       restartAnimation(countdownImg);
-      after(800, function () {
+      after(INTRO.COUNTDOWN_FRAME_MS, function () {
         showFrame(index + 1);
       });
     }
@@ -157,35 +173,37 @@
   }
 
   function runExplosion(onDone) {
+    var f = INTRO.EXPLOSION_FRAME_MS;
     explosionImg.hidden = false;
     explosionImg.src = "assets/project/boomstart.png";
-    after(0, function () {
-      flash.classList.add("is-active");
-    });
-    after(130, function () {
-      explosionImg.src = "assets/project/boom.png";
-    });
-    after(140, function () {
+    flash.classList.add("is-active");
+    after(Math.min(INTRO.FLASH_MS, f), function () {
       flash.classList.remove("is-active");
     });
-    after(270, function () {
+    after(f, function () {
+      explosionImg.src = "assets/project/boom.png";
+    });
+    after(f * 2, function () {
       explosionImg.src = "assets/project/boomend.png";
     });
-    after(420, function () {
+    after(f * 3, function () {
       explosionImg.hidden = true;
       onDone();
     });
   }
 
   function runPuff(onDone) {
+    var fadeIn = INTRO.PUFF_FADE_IN_MS;
+    var hold = INTRO.PUFF_HOLD_MS;
+    var fadeOut = INTRO.PUFF_FADE_OUT_MS;
     puffImg.hidden = false;
     after(10, function () {
       puffImg.classList.add("is-visible");
     });
-    after(350, function () {
+    after(fadeIn + hold, function () {
       puffImg.classList.remove("is-visible");
     });
-    after(900, function () {
+    after(fadeIn + hold + fadeOut, function () {
       puffImg.hidden = true;
       onDone();
     });
@@ -208,7 +226,10 @@
 
     // eslint-disable-next-line no-unused-expressions
     logoImg.offsetHeight;
-    logoImg.style.transition = "";
+    logoImg.style.transition =
+      "top " + INTRO.LOGO_FLIP_MS + "ms linear, " +
+      "left " + INTRO.LOGO_FLIP_MS + "ms linear, " +
+      "width " + INTRO.LOGO_FLIP_MS + "ms linear";
 
     var targetRect = realBanner.getBoundingClientRect();
     after(20, function () {
@@ -217,13 +238,13 @@
       logoImg.style.width = targetRect.width + "px";
     });
 
-    after(850, function () {
+    after(INTRO.LOGO_FLIP_MS + 50, function () {
       logoImg.hidden = true;
       onDone();
     });
   }
 
-  preload(framesToPreload, 600).then(function () {
+  preload(framesToPreload, INTRO.PRELOAD_MAX_WAIT_MS).then(function () {
     if (finished) {
       return;
     }
