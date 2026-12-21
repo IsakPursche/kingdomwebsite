@@ -105,13 +105,14 @@ available:
 
   Done:
   1. The root `index.html` is now the project page: banner, a 2x2 info
-     grid, a centered Discord join button, an animated background (stars
-     and hills, transform only so it stays smooth), and a fast (about
-     3.5s) countdown/explosion/logo-landing intro that plays once per
-     session (`css/project.css`, `js/project.js`). On desktop (roughly
-     900px and up, with enough height) the whole page fits on one screen
-     with no scrolling, sized off the viewport with `clamp()`. Below that
-     it scrolls normally, stacked.
+     grid with the Discord join button in its own row between the two
+     panel rows (so it never overlaps panel text), an animated background
+     (stars and hills, transform only so it stays smooth), and a
+     countdown/explosion/logo-landing intro (about 3.9s, see the timing
+     notes below) that plays once per session (`css/project.css`,
+     `js/project.js`). On desktop (900px and up, 700px tall and up) the
+     whole page fits on one screen with no scrolling, sized off the
+     viewport with `clamp()`. Below that it scrolls normally, stacked.
   2. The kingdom homepage and its CSS/JS moved into an unlisted subfolder
      (Isak has the path; ask him for it privately, it is intentionally not
      written here). Font `url()`s in its `tokens.css` were changed to
@@ -156,6 +157,37 @@ available:
     scrolls normally with the same 2x2 grid: confirmed at 1366x650 and
     1280x620 (both scroll, nothing clipped). There is no more interim
     clipping anywhere.
+  - **Round 3**: the join button used to sit absolutely centered on top
+    of the grid, which could cover the end of "Info & Stats" or "About
+    us" text. The grid is now three rows: top panels, a dedicated button
+    strip row (`grid-template-rows: auto auto auto`, the button spans
+    both columns and is centered in its own row with
+    `justify-self: center`), then the bottom panels. The bottom two
+    panels are the one pair forced to equal height and a shared top line
+    (`align-self: stretch` on just those two), since that was asked for
+    specifically; the top two still size independently. This widened the
+    page by one row, but it still fit the one screen sizes on the first
+    try with no further trimming needed: confirmed scrollHeight vs
+    innerHeight at all five test sizes (no scroll at 1920x950, 1536x730,
+    2560x1300; scrolls at 1366x650, 1280x620), and confirmed by bounding
+    box that the button rectangle does not intersect any panel rectangle
+    at any of the five.
+  - **Round 3 intro timing**: the explosion was too fast. Each frame now
+    has its own duration (boomstart 200ms, boom 260ms, boomend 240ms)
+    with an ease-out scale-up instead of an instant swap, the flash is
+    120ms, and there is a new 150ms beat of black after the countdown's
+    "1" before the explosion starts, so it reads as triggered by the
+    countdown rather than overlapping it. Measured timeline from when
+    the intro's ready-gate resolves: start delay 0-400ms, countdown
+    400-2200ms (450ms x 4), pause 2200-2350ms, explosion 2350-3050ms
+    (boomstart 2350-2550, boom 2550-2810, boomend 2810-3050), logo
+    landing 3050-3600ms, overlay fade 3600-3850ms. Total to fully hidden
+    is about 3.9s; the "about 4.5s" target in the brief was a rough
+    estimate and the named constants sum to a bit less than that exactly
+    as specified (nothing was padded to hit a round number), so if 4.5s
+    specifically matters, `INTRO.POST_COUNTDOWN_PAUSE_MS` or
+    `INTRO.LOGO_FLIP_MS` in `js/project.js` are the easiest knobs to
+    raise.
 
 - [ ] Make the stats numbers stand out more: bigger, and in the main
       foreground text color instead of the muted one.

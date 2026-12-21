@@ -133,6 +133,18 @@ works the same way, served from the same local server.
   clipped. Verified with scrollHeight vs innerHeight: fits with no
   scroll at 1920x950, 1536x730, and 2560x1300; scrolls normally at
   1366x650 and 1280x620.
+- 2026-12-21: Third round of fixes. The join button now has its own
+  strip row in the grid (`grid-template-rows: auto auto auto`, centered
+  and spanning both columns) instead of sitting absolutely on top of
+  the grid, so it can no longer cover panel text; the bottom two panels
+  share one height and a flush top line, the top two still size
+  independently. Shortened the "Why us" copy to the given wording. Slowed
+  the explosion down (each frame has its own duration with an ease-out
+  scale, a short pause now separates the countdown from the explosion)
+  and bumped the flash to 120ms; see PLAN.md for the exact measured
+  timeline. The extra button row still fit the one screen sizes on the
+  first try, confirmed the same way as the second round plus a bounding
+  box check that the button never intersects any panel.
 
 ## Planned features
 
