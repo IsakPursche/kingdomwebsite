@@ -145,6 +145,15 @@ works the same way, served from the same local server.
   timeline. The extra button row still fit the one screen sizes on the
   first try, confirmed the same way as the second round plus a bounding
   box check that the button never intersects any panel.
+- 2026-12-21: Fourth round: the logo and panel grid had no breathing
+  room at some one screen sizes (logo touching the top edge, its shadow
+  touching the panels, panels' bottom border running off the screen),
+  caused by the centered grid's content height slightly exceeding its
+  available space. Shrank the logo further and trimmed the grid's row
+  gap and panel padding (not text), and reserved explicit minimum
+  clearances (16px above the logo, 20px below it, 24px below the
+  panels) as clamp() floors. Verified by measuring the actual rendered
+  gaps at 1920x950, 1536x730, 1914x934, and 2560x1300: see PLAN.md.
 
 ## Planned features
 

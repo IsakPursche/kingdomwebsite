@@ -188,6 +188,28 @@ available:
     specifically matters, `INTRO.POST_COUNTDOWN_PAUSE_MS` or
     `INTRO.LOGO_FLIP_MS` in `js/project.js` are the easiest knobs to
     raise.
+  - **Round 4**: at sizes near 1920x950, 1536x730, and 1914x934 the logo
+    and panel grid had no breathing room: the logo could touch the top
+    edge, its shadow could touch the top panels' border, and the bottom
+    panels' border could run off the bottom edge. The real cause was the
+    grid's own content height slightly exceeding the space the centered
+    flex layout had available for it, which (since it is centered, not
+    top aligned) made it bleed out of its box in both directions at
+    once rather than just one. Fixed by, in order: shrinking the logo
+    further (from about 18vh down to `clamp(55px, 8vh, 120px)` in the
+    one screen layout) and trimming the panel grid's row gap and panel
+    padding further still, rather than touching any text size. Reserved
+    explicit minimum clearances: at least 16px above the logo
+    (`clamp(16px, 2vh, 24px)` banner top padding), at least 20px between
+    the logo and the panels, and at least 24px of background below the
+    bottom panels (both via `clamp()` floors on the banner's bottom
+    padding and the panel wrap's bottom padding). Verified with
+    scrollHeight vs innerHeight (still fits, no scroll, at 1920x950,
+    1536x730, 2560x1300) and by measuring the actual rendered gaps:
+    at 1920x950, 19px above/48px below the logo/52px below the panels;
+    at 1536x730 (the tightest case), 16px/30.6px/34.6px; at 1914x934,
+    18.7px/44.5px/48.5px; at 2560x1300, 24px/155.2px/161.3px. All clear
+    every minimum with margin.
 
 - [ ] Make the stats numbers stand out more: bigger, and in the main
       foreground text color instead of the muted one.
