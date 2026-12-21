@@ -604,12 +604,12 @@ a {
 
   .banner-wrap {
     flex: 0 0 auto;
-    padding: clamp(0.4rem, 1.5vh, 1rem) 1rem clamp(0.2rem, 0.8vh, 0.5rem);
+    padding: clamp(16px, 2vh, 24px) 1rem clamp(28px, 2.8vh, 32px);
   }
 
   .banner-img {
     width: auto;
-    height: clamp(118px, 18vh, 230px);
+    height: clamp(55px, 8vh, 120px);
   }
 
   /* This wrap centers the grid in whatever space is left under the
@@ -621,17 +621,17 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 1rem clamp(0.5rem, 1.5vh, 1rem);
+    padding: 0 1rem clamp(32px, 3.2vh, 38px);
   }
 
   .panels-grid {
     width: 100%;
-    gap: clamp(0.4rem, 1vh, 1rem);
+    gap: clamp(0.15rem, 0.4vh, 0.5rem);
   }
 
   .panel {
     min-height: 0;
-    padding: clamp(0.4rem, 1vh, 0.85rem) clamp(0.6rem, 1.2vw, 0.95rem);
+    padding: clamp(0.3rem, 0.8vh, 0.7rem) clamp(0.5rem, 1.2vw, 0.85rem);
   }
 
   .join-button {
