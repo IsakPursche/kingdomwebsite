@@ -238,9 +238,17 @@ a {
 
 .panels-wrap {
   position: relative;
-  max-width: 980px;
+  max-width: min(1200px, 74vw);
   margin: 0 auto;
   padding: 1rem 1rem 4rem;
+}
+
+@media (max-width: 760px) {
+  /* The 74vw cap is a desktop proportion; below that it would squeeze a
+     stacked single column mobile layout down to an unreadable sliver. */
+  .panels-wrap {
+    max-width: 560px;
+  }
 }
 
 .panels-grid {
@@ -261,18 +269,19 @@ a {
 .panel h2 {
   font-family: var(--heading-font);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: clamp(20px, 3vh, 30px);
   text-transform: uppercase;
   color: var(--aqua);
   letter-spacing: 0.02em;
-  margin: 0 0 1rem;
+  margin: 0 0 0.4em;
 }
 
 .panel p {
   font-family: var(--body-font);
   font-weight: 500;
-  line-height: 1.5;
-  margin: 0 0 0.9rem;
+  font-size: clamp(15px, 2vh, 20px);
+  line-height: 1.4;
+  margin: 0 0 0.4em;
 }
 
 .panel p:last-child {
@@ -284,7 +293,7 @@ a {
 }
 
 .panel-row {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.4em;
 }
 
 .panel-row:last-child {
@@ -292,20 +301,23 @@ a {
 }
 
 .panel-row dt {
-  font-family: var(--heading-font);
-  font-weight: 500;
-  font-size: 0.72rem;
+  /* Nunito, not Pixelify Sans: this label is too small for a pixel font
+     to stay legible at (see PLAN.md, round 2 fixes). */
+  font-family: var(--body-font);
+  font-weight: 800;
+  font-size: clamp(13px, 1.7vh, 17px);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--pink);
-  margin: 0 0 0.15rem;
+  margin: 0 0 0.2em;
 }
 
 .panel-row dd {
   font-family: var(--body-font);
   font-weight: 500;
+  font-size: clamp(16px, 2.1vh, 21px);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .join-button {
@@ -313,9 +325,9 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 250px;
+  width: 220px;
   max-width: 100%;
-  height: 96px;
+  height: 84px;
   margin: 0 auto;
   background: var(--pink);
   border: 4px solid #fff;
@@ -425,7 +437,6 @@ a {
 
 .intro-countdown,
 .intro-explosion,
-.intro-puff,
 .intro-logo {
   position: absolute;
   top: 50%;
@@ -472,16 +483,6 @@ a {
   transition: opacity 60ms linear;
 }
 
-.intro-puff {
-  width: min(50vw, 360px);
-  opacity: 0;
-  transition: opacity 200ms linear;
-}
-
-.intro-puff.is-visible {
-  opacity: 0.6;
-}
-
 .intro-logo {
   /* top/left/width transition for the FLIP landing is set inline by
      js/project.js (INTRO.LOGO_FLIP_MS). */
@@ -525,7 +526,11 @@ a {
   .panels-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    /* auto rows, align-items: start, not stretch: each panel sizes to
+       its own content rather than being forced to match however tall
+       its row-mate happens to be. */
+    grid-template-rows: auto auto;
+    align-items: start;
     gap: 2.5rem;
   }
 
@@ -551,12 +556,12 @@ a {
 
   .panel-tl,
   .panel-tr {
-    padding-bottom: 3.5rem;
+    padding-bottom: 4.5rem;
   }
 
   .panel-bl,
   .panel-br {
-    padding-top: 3.5rem;
+    padding-top: 4.5rem;
   }
 
   .join-button {
@@ -565,6 +570,7 @@ a {
     left: 50%;
     transform: translate(-50%, -50%);
     margin: 0;
+    z-index: 2;
   }
 
   @keyframes button-bob {
@@ -579,14 +585,13 @@ a {
 }
 
 /* ----- desktop: fit on one screen, no page scroll -----
-   Only kicks in once there is both enough width AND enough height for
-   it to make sense (a short browser window below this still gets the
-   normal stacked, scrolling layout). Sizes are clamp()ed off the
-   viewport so text shrinks gracefully instead of overflowing; padding
-   and font size are the first things to give up space if a size is
-   tight, never the border/shadow treatment. */
+   Only on at 900px and up AND 700px tall and up (a shorter window falls
+   back to the normal stacked, scrolling layout instead of being forced
+   to fit, so text never has to shrink below the sizes in the panel text
+   rules above to make room). Padding, gaps, and the logo size are what
+   flex with the viewport here, never the mandated text sizes. */
 
-@media (min-width: 900px) and (min-height: 560px) {
+@media (min-width: 900px) and (min-height: 700px) {
   html,
   body {
     height: 100dvh;
@@ -605,64 +610,58 @@ a {
 
   .banner-img {
     width: auto;
-    height: clamp(64px, 20vh, 170px);
+    height: clamp(118px, 18vh, 230px);
   }
 
+  /* This wrap centers the grid in whatever space is left under the
+     banner, so real background (stars, hills) stays visible above and
+     below it instead of the grid being stretched to fill that space. */
   .panels-wrap {
     flex: 1 1 auto;
     min-height: 0;
-    max-width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 0 1rem clamp(0.5rem, 1.5vh, 1rem);
   }
 
   .panels-grid {
-    height: 100%;
-    gap: clamp(0.5rem, 1.8vh, 2rem);
+    width: 100%;
+    gap: clamp(0.4rem, 1vh, 1rem);
   }
 
   .panel {
     min-height: 0;
-    overflow: auto;
-    padding: clamp(0.5rem, 1.6vh, 1.25rem) clamp(0.75rem, 1.6vw, 1.25rem);
+    padding: clamp(0.4rem, 1vh, 0.85rem) clamp(0.6rem, 1.2vw, 0.95rem);
   }
 
   .panel-tl,
   .panel-tr {
-    padding-bottom: clamp(1.25rem, 4vh, 3.5rem);
+    padding-bottom: clamp(1.5rem, 2.2vh, 2.25rem);
   }
 
   .panel-bl,
   .panel-br {
-    padding-top: clamp(1.25rem, 4vh, 3.5rem);
-  }
-
-  .panel h2 {
-    font-size: clamp(0.85rem, 1.7vh, 1.3rem);
-    margin-bottom: clamp(0.3rem, 1vh, 1rem);
-  }
-
-  .panel p {
-    font-size: clamp(0.7rem, 1.4vh, 1rem);
-    line-height: 1.35;
-    margin-bottom: clamp(0.3rem, 0.9vh, 0.9rem);
-  }
-
-  .panel-row {
-    margin-bottom: clamp(0.3rem, 0.9vh, 0.9rem);
-  }
-
-  .panel-row dt {
-    font-size: clamp(0.56rem, 1vh, 0.72rem);
-  }
-
-  .panel-row dd {
-    font-size: clamp(0.7rem, 1.4vh, 1rem);
-    line-height: 1.3;
+    padding-top: clamp(1.5rem, 2.2vh, 2.25rem);
   }
 
   .join-button {
-    width: clamp(160px, 14vw, 250px);
-    height: clamp(64px, 11vh, 96px);
-    font-size: clamp(0.8rem, 1.7vh, 1.1rem);
+    width: clamp(160px, 13vw, 220px);
+    height: clamp(64px, 10vh, 84px);
+    font-size: clamp(0.8rem, 1.6vh, 1.05rem);
+  }
+}
+
+/* ----- desktop: short window, same 2x2 grid, but scrolling -----
+   900px and up in width, but under the 700px height needed for the one
+   screen lock above: still a desktop reader (not a phone), so the logo
+   still sizes off the viewport instead of the mobile width-based rule,
+   just without the height lock, since that's what could not be done
+   here without shrinking text below the panel text rules' sizes. */
+
+@media (min-width: 900px) and (max-height: 699px) {
+  .banner-img {
+    width: auto;
+    height: clamp(100px, 18vh, 160px);
   }
 }
