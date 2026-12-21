@@ -19,3 +19,6 @@ node_modules/
 
 # Logs
 *.log
+
+# Design reference images, not part of the published site
+design-reference/

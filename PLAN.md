@@ -13,8 +13,23 @@
 
 ## Phase 2: Full Homepage
 
-- [ ] Replace coming-soon page with a real homepage
-- [ ] Navigation shared across pages
+- [x] Replace coming-soon page with a real homepage
+- [x] Light and dark theme, self hosted fonts
+- [ ] Navigation shared across pages (currently single page anchors)
+
+### Content still needed on the homepage
+
+These sections currently show a plain "Coming soon" because the real
+content does not exist yet. Fill them in once the information is
+available:
+
+- [ ] Masthead tagline (currently a plain functional line, not a final one)
+- [ ] First newsletter issue: headline, teaser, issue number, and date
+- [ ] Stats: power, kills, active players, kingdom rank
+- [ ] KvK record (results for each KvK so far)
+- [ ] Plans ahead paragraph
+- [ ] Early game guide (and the guide page itself)
+- [ ] Migration requirements list
 
 ## Phase 3: Lore and History
 

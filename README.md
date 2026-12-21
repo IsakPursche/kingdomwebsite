@@ -37,10 +37,16 @@ Then visit http://localhost:8000 in your browser.
 - 2026-12-21: Added a Development Rules section to CLAUDE.md, removed all
   em and en dashes from the repo, and added `scripts/check-dashes.ps1` to
   catch them going forward.
+- 2026-12-21: Built the real homepage from the design reference images:
+  masthead, nav, lead section, stats strip, KvK record, plans, guide
+  columns, and a migration box, with a light and dark theme (`styles.css`,
+  `script.js`). Self hosted Archivo Narrow, Source Serif 4, and IBM Plex
+  Mono as subset WOFF2 files under `assets/fonts/`. Updated `404.html` to
+  match. Sections with no real content yet show a plain "Coming soon" (see
+  PLAN.md for the list).
 
 ## Planned features
 
-- Full homepage
 - Lore / history page
 - Kingdom map
 - Laws / charter page

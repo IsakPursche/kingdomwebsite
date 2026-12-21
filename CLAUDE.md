@@ -75,13 +75,20 @@ domain **kingdom4321.com**. Repo: `IsakPursche/kingdomwebsite`.
 
 ## File structure
 
-- `index.html`: main "Coming Soon" landing page
-- `styles.css`: all styles, kept separate from HTML
+- `index.html`: homepage (newsletter style masthead, nav, lead section,
+  stats, KvK record, plans, guide, migration box)
+- `styles.css`: all styles, kept separate from HTML, tokens on `:root`
+  overridden by `[data-theme="dark"]`
+- `script.js`: theme toggle and the dark mode prompt
 - `404.html`: custom not-found page
+- `assets/fonts/`: self hosted WOFF2 fonts (Archivo Narrow, Source Serif 4,
+  IBM Plex Mono), latin subset, plus their OFL licenses in
+  `assets/fonts/licenses/`
 - `CNAME`: GitHub Pages custom domain file (`kingdom4321.com`)
 - `.nojekyll`: tells GitHub Pages to serve files as-is, skip Jekyll processing
 - `robots.txt`
 - `.gitignore`
+- `design-reference/`: local only design mockups, gitignored, never published
 - `scripts/check-dashes.ps1`: scans tracked text files for em and en dashes
 - `README.md`, `PLAN.md`, `CLAUDE.md`
 

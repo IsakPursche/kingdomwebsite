@@ -1,43 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "dark" || stored === "light") {
+          document.documentElement.setAttribute("data-theme", stored);
+        }
+      } catch (e) {
+        /* storage unavailable, fall back to system theme */
+      }
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kingdom 4321: Coming Soon</title>
-  <meta name="description" content="Kingdom 4321 is coming soon. Join our Discord to follow along and be part of the kingdom from the start." />
+  <title>Kingdom 4321</title>
+  <meta name="description" content="Kingdom 4321's newsletter: KvK record, plans, an early game guide, and migration information. Join the Discord to follow along." />
 
-  <meta property="og:title" content="Kingdom 4321: Coming Soon" />
-  <meta property="og:description" content="Kingdom 4321 is coming soon. Join our Discord to follow along and be part of the kingdom from the start." />
+  <meta property="og:title" content="Kingdom 4321" />
+  <meta property="og:description" content="Kingdom 4321's newsletter: KvK record, plans, an early game guide, and migration information." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kingdom4321.com" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="page">
-    <svg class="crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">
-      <path d="M12 2l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1 3-5z" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-    <div class="content">
-      <p class="eyebrow">Kingdom 4321</p>
-      <h1>Something Grand Is Being Built</h1>
-      <p class="subtitle">Our halls are still under construction. Join the Discord to watch the kingdom take shape and have a say in its future.</p>
-
-      <a
-        class="discord-button"
-        href="https://discord.gg/kd4321"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-          <path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.197.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.041.106c.36.698.772 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.83 19.83 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.673-3.549-13.661a.062.062 0 0 0-.03-.028ZM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.955 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418Z" />
-        </svg>
-        Join our Discord
-      </a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <p class="mono-label">Newsletter of the kingdom</p>
+      <p class="mono-label">Issue: coming soon</p>
     </div>
 
-    <p class="site-footer">&copy; 2026 Kingdom 4321</p>
+    <div class="wrap masthead">
+      <h1>Kingdom 4321</h1>
+      <p class="tagline">A newsletter for the kingdom.</p>
+    </div>
+
+    <div class="wrap nav-row">
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#kvk-record">KvK record</a></li>
+          <li><a href="#stats">Stats</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#guide">Guide</a></li>
+          <li><a class="nav-accent" href="#migrate">Migrate</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-control">
+        <button type="button" id="theme-toggle" aria-pressed="false">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor" />
+          </svg>
+          <span id="theme-toggle-label">Dark mode</span>
+        </button>
+
+        <div id="theme-prompt" class="theme-prompt" role="region" aria-label="Theme suggestion" aria-live="polite" hidden>
+          <p class="theme-prompt-heading">Prefer a dark page?</p>
+          <p>You are viewing the light theme by default. You can switch any time with the button above.</p>
+          <div class="theme-prompt-actions">
+            <button type="button" id="theme-prompt-use-dark" class="button button-filled button-small">Use dark mode</button>
+            <button type="button" id="theme-prompt-dismiss" class="button-text">Not now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="lead" id="newsletter" aria-labelledby="lead-heading">
+      <div class="wrap">
+        <p class="kicker">Latest issue</p>
+        <h2 id="lead-heading">The first issue has not been published yet</h2>
+        <p class="lead-teaser">We are still putting it together. Join the Discord to follow progress and be the first to read it once it is out.</p>
+        <div class="actions">
+          <a class="button button-filled" href="https://discord.gg/kd4321" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+          <span class="button button-outline is-disabled" aria-disabled="true">Newsletter: coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-labelledby="stats-heading">
+      <div class="wrap">
+        <h2 id="stats-heading" class="sr-only">Stats</h2>
+        <dl class="stats-grid">
+          <div class="stat">
+            <dt class="mono-label">Power</dt>
+            <dd>Coming soon</dd>
+          </div>
+          <div class="stat">
+            <dt class="mono-label">Kills</dt>
+            <dd>Coming soon</dd>
+          </div>
+          <div class="stat">
+            <dt class="mono-label">Active players</dt>
+            <dd>Coming soon</dd>
+          </div>
+          <div class="stat">
+            <dt class="mono-label">Kingdom rank</dt>
+            <dd>Coming soon</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="columns" aria-label="Kingdom record, plans, and guide">
+      <div class="wrap columns-grid">
+        <div class="column" id="kvk-record">
+          <h2>KvK record</h2>
+          <p>No KvK has been recorded yet.</p>
+        </div>
+
+        <div class="column" id="plans">
+          <h2>Plans ahead</h2>
+          <p>Plans for the kingdom have not been published yet.</p>
+        </div>
+
+        <div class="column" id="guide">
+          <h2>Early game guide</h2>
+          <p>A guide has not been written yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="migrate" id="migrate" aria-labelledby="migrate-heading">
+      <div class="wrap">
+        <div class="migrate-box">
+          <div class="migrate-intro">
+            <h2 id="migrate-heading">Thinking of migrating?</h2>
+            <p>Migration requests are handled in Discord.</p>
+          </div>
+          <p class="migrate-note">Requirements have not been published yet. Ask in the Discord and we can walk you through it.</p>
+          <a class="button button-filled" href="https://discord.gg/kd4321" target="_blank" rel="noopener noreferrer">Migrate through Discord</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Kingdom 4321</p>
+      <a href="https://discord.gg/kd4321" target="_blank" rel="noopener noreferrer">Discord</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
