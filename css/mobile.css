@@ -1,0 +1,52 @@
+/* Mobile first layout. Unconditional: this is the baseline below the
+   960px breakpoint, overridden selectively by desktop.css above it. */
+
+.wrap {
+  padding-inline: 1.5rem;
+}
+
+.lead h2 {
+  max-width: 18ch;
+}
+
+.lead-teaser {
+  max-width: 48ch;
+}
+
+.stats-grid {
+  grid-template-columns: 1fr;
+}
+
+.columns-grid {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.column {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.column:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.migrate-box {
+  grid-template-columns: 1fr;
+  justify-items: start;
+}
+
+/* Small phones: the nav wraps to its own lines, and the dark mode
+   prompt needs to anchor to the left edge so it does not run past the
+   viewport under the theme toggle button. */
+@media (max-width: 560px) {
+  .nav-row {
+    align-items: flex-start;
+  }
+
+  .theme-prompt {
+    right: auto;
+    left: 0;
+  }
+}

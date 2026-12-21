@@ -15,6 +15,9 @@
 
 - [x] Replace coming-soon page with a real homepage
 - [x] Light and dark theme, self hosted fonts
+- [x] Desktop layout fitted to wide screens, mobile layout kept intact,
+      with the split at 960px (`css/tokens.css`, `css/mobile.css`,
+      `css/desktop.css`)
 - [ ] Navigation shared across pages (currently single page anchors)
 
 ### Content still needed on the homepage

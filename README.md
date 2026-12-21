@@ -12,6 +12,12 @@ Live at: **https://kingdom4321.com**
 Plain static HTML, CSS, and JavaScript. No build step, no framework, no
 external dependencies. Hosted on GitHub Pages.
 
+One `index.html` serves every screen size. The CSS is split into
+`css/tokens.css` (colors, fonts, shared base styles), `css/mobile.css`
+(the mobile first layout, loaded unconditionally), and `css/desktop.css`
+(loaded only at 960px and up, so it overrides `mobile.css` above that
+width). `404.html` uses the same three files.
+
 ## Local preview (PowerShell)
 
 Either open the file directly:
@@ -39,11 +45,17 @@ Then visit http://localhost:8000 in your browser.
   catch them going forward.
 - 2026-12-21: Built the real homepage from the design reference images:
   masthead, nav, lead section, stats strip, KvK record, plans, guide
-  columns, and a migration box, with a light and dark theme (`styles.css`,
-  `script.js`). Self hosted Archivo Narrow, Source Serif 4, and IBM Plex
-  Mono as subset WOFF2 files under `assets/fonts/`. Updated `404.html` to
-  match. Sections with no real content yet show a plain "Coming soon" (see
-  PLAN.md for the list).
+  columns, and a migration box, with a light and dark theme. Self hosted
+  Archivo Narrow, Source Serif 4, and IBM Plex Mono as subset WOFF2 files
+  under `assets/fonts/`. Updated `404.html` to match. Sections with no
+  real content yet show a plain "Coming soon" (see PLAN.md for the list).
+- 2026-12-21: Reshaped the homepage for desktop while keeping the mobile
+  layout intact. Split the single `styles.css` into `css/tokens.css`,
+  `css/mobile.css`, and `css/desktop.css` (the last loaded only at 960px
+  and up), fixed horizontal rules that ran edge to edge instead of
+  staying inside the page container, and gave the lead section, stats
+  strip, record and plans columns, and migration box a layout fitted to
+  wide screens.
 
 ## Planned features
 

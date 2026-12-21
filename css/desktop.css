@@ -1,0 +1,81 @@
+/* Desktop layout. Loaded only at 960px and up (see the media attribute
+   on its <link> in the HTML), so every rule here overrides mobile.css. */
+
+.wrap {
+  padding-inline: 2rem;
+}
+
+/* Lead article: a 12 column grid instead of a stacked column */
+.lead .wrap {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+}
+
+.lead .kicker {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.lead h2 {
+  grid-column: 1 / 9;
+  max-width: none;
+  font-size: clamp(2.75rem, 4vw, 4.5rem);
+}
+
+.lead-teaser {
+  grid-column: 1 / 7;
+  max-width: none;
+  align-self: center;
+  margin: 0;
+}
+
+.actions {
+  grid-column: 7 / 13;
+  align-self: center;
+  justify-content: flex-end;
+}
+
+/* Stats: four columns with hairline dividers, larger numbers */
+.stats-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+  border-left: 1px solid var(--rule);
+  padding-left: 1.75rem;
+}
+
+.stat:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.stat dd {
+  font-size: clamp(2rem, 2.6vw, 3rem);
+}
+
+/* KvK record, plans, and guide: three columns with vertical rules */
+.columns-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.column {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+  padding-top: 0;
+  border-top: none;
+}
+
+.column:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Migration box: heading, requirements, and button in one row */
+.migrate-box {
+  grid-template-columns: 1.1fr 1fr auto;
+  justify-items: stretch;
+}

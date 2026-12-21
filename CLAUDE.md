@@ -75,10 +75,17 @@ domain **kingdom4321.com**. Repo: `IsakPursche/kingdomwebsite`.
 
 ## File structure
 
-- `index.html`: homepage (newsletter style masthead, nav, lead section,
-  stats, KvK record, plans, guide, migration box)
-- `styles.css`: all styles, kept separate from HTML, tokens on `:root`
-  overridden by `[data-theme="dark"]`
+- `index.html`: the one and only homepage (newsletter style masthead, nav,
+  lead section, stats, KvK record, plans, guide, migration box). Do not
+  duplicate this into separate mobile and desktop pages.
+- `css/tokens.css`: color variables (on `:root`, overridden by
+  `[data-theme="dark"]`), `@font-face` rules, and shared base styles that
+  look the same at every width
+- `css/mobile.css`: the mobile first layout, loaded unconditionally. This
+  is the baseline below 960px and must keep looking the way it does today
+- `css/desktop.css`: the desktop layout, loaded only via
+  `<link media="(min-width: 960px)">`, so its rules override
+  `mobile.css` at 960px and up
 - `script.js`: theme toggle and the dark mode prompt
 - `404.html`: custom not-found page
 - `assets/fonts/`: self hosted WOFF2 fonts (Archivo Narrow, Source Serif 4,
@@ -94,6 +101,11 @@ domain **kingdom4321.com**. Repo: `IsakPursche/kingdomwebsite`.
 
 **`CNAME` and `.nojekyll` must never be removed or renamed.** Removing
 either will break the custom domain or Pages' handling of dotfiles.
+
+**One `index.html`, not separate mobile and desktop pages.** Responsive
+behavior lives in the CSS split above, with the breakpoint at 960px.
+When a new rule only makes sense on one side of that breakpoint, add it
+to `mobile.css` or `desktop.css`, not inline and not in `tokens.css`.
 
 ## Dash check
 
